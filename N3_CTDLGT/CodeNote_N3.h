@@ -811,7 +811,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->lb_ngoac_vuong->AutoSize = true;
             this->lb_ngoac_vuong->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->lb_ngoac_vuong->Location = System::Drawing::Point(143, 200);
+            this->lb_ngoac_vuong->Location = System::Drawing::Point(60, 200);
             this->lb_ngoac_vuong->Name = L"lb_ngoac_vuong";
             this->lb_ngoac_vuong->Size = System::Drawing::Size(66, 26);
             this->lb_ngoac_vuong->TabIndex = 14;
@@ -823,7 +823,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->lb_ngoac_nhon->AutoSize = true;
             this->lb_ngoac_nhon->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->lb_ngoac_nhon->Location = System::Drawing::Point(143, 159);
+            this->lb_ngoac_nhon->Location = System::Drawing::Point(60, 159);
             this->lb_ngoac_nhon->Name = L"lb_ngoac_nhon";
             this->lb_ngoac_nhon->Size = System::Drawing::Size(66, 26);
             this->lb_ngoac_nhon->TabIndex = 13;
@@ -970,7 +970,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label13->AutoSize = true;
             this->label13->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label13->Location = System::Drawing::Point(99, 108);
+            this->label13->Location = System::Drawing::Point(44, 108);
             this->label13->Name = L"label13";
             this->label13->Size = System::Drawing::Size(20, 26);
             this->label13->TabIndex = 15;
@@ -1057,7 +1057,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label15->AutoSize = true;
             this->label15->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label15->Location = System::Drawing::Point(99, 200);
+            this->label15->Location = System::Drawing::Point(44, 200);
             this->label15->Name = L"label15";
             this->label15->Size = System::Drawing::Size(20, 26);
             this->label15->TabIndex = 17;
@@ -1068,7 +1068,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label14->AutoSize = true;
             this->label14->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label14->Location = System::Drawing::Point(99, 159);
+            this->label14->Location = System::Drawing::Point(44, 159);
             this->label14->Name = L"label14";
             this->label14->Size = System::Drawing::Size(20, 26);
             this->label14->TabIndex = 16;
@@ -1087,13 +1087,14 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label30->TabIndex = 83;
             this->label30->Text = L"kiểm tra cú pháp...";
             this->label30->TextAlign = System::Drawing::ContentAlignment::TopCenter;
+            this->label30->Visible = false;
             // 
             // lb_ngoac_tron
             // 
             this->lb_ngoac_tron->AutoSize = true;
             this->lb_ngoac_tron->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->lb_ngoac_tron->Location = System::Drawing::Point(143, 108);
+            this->lb_ngoac_tron->Location = System::Drawing::Point(60, 108);
             this->lb_ngoac_tron->Name = L"lb_ngoac_tron";
             this->lb_ngoac_tron->Size = System::Drawing::Size(66, 26);
             this->lb_ngoac_tron->TabIndex = 12;
@@ -1105,7 +1106,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label9->AutoSize = true;
             this->label9->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label9->Location = System::Drawing::Point(23, 200);
+            this->label9->Location = System::Drawing::Point(14, 200);
             this->label9->Name = L"label9";
             this->label9->Size = System::Drawing::Size(28, 26);
             this->label9->TabIndex = 11;
@@ -1116,7 +1117,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label8->AutoSize = true;
             this->label8->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label8->Location = System::Drawing::Point(23, 159);
+            this->label8->Location = System::Drawing::Point(14, 159);
             this->label8->Name = L"label8";
             this->label8->Size = System::Drawing::Size(30, 26);
             this->label8->TabIndex = 10;
@@ -1127,7 +1128,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label7->AutoSize = true;
             this->label7->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label7->Location = System::Drawing::Point(23, 108);
+            this->label7->Location = System::Drawing::Point(14, 108);
             this->label7->Name = L"label7";
             this->label7->Size = System::Drawing::Size(28, 26);
             this->label7->TabIndex = 9;
@@ -1166,7 +1167,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->groupBox1->Controls->Add(this->label7);
             this->groupBox1->Location = System::Drawing::Point(14, 351);
             this->groupBox1->Name = L"groupBox1";
-            this->groupBox1->Size = System::Drawing::Size(276, 510);
+            this->groupBox1->Size = System::Drawing::Size(288, 510);
             this->groupBox1->TabIndex = 79;
             this->groupBox1->TabStop = false;
             // 
@@ -1285,12 +1286,12 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->lb_check->ForeColor = System::Drawing::Color::Green;
             this->lb_check->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lb_check.Image")));
             this->lb_check->ImageAlign = System::Drawing::ContentAlignment::MiddleLeft;
-            this->lb_check->Location = System::Drawing::Point(40, 959);
+            this->lb_check->Location = System::Drawing::Point(30, 955);
             this->lb_check->Name = L"lb_check";
-            this->lb_check->Size = System::Drawing::Size(410, 26);
+            this->lb_check->Size = System::Drawing::Size(340, 30);
             this->lb_check->TabIndex = 19;
             this->lb_check->Text = L"Kiểm tra cú pháp thành công!";
-            this->lb_check->TextAlign = System::Drawing::ContentAlignment::TopCenter;
+            this->lb_check->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
             this->lb_check->Click += gcnew System::EventHandler(this, &CodeNote_N3::lb_check_Click);
             // 
             // label40
@@ -2324,17 +2325,31 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
         g->SmoothingMode = System::Drawing::Drawing2D::SmoothingMode::AntiAlias;
 
         int totalLines = coreDoc->getSize();
-        if (totalLines == 0) {
-            System::Drawing::Font^ f = gcnew System::Drawing::Font(L"Segoe UI", 10, FontStyle::Italic);
-            g->DrawString(L"Danh sách liên kết kép rỗng (head = tail = NULL)", f, Brushes::Gray, 10, 18);
-            return;
-        }
 
         int nodeW = 110;
         int nodeH = 36;
-        int startX = 20;
-        int startY = 11;
+        int startY = 18;
         int gap = 45;
+
+        // Tinh startX de cac Node bat dau hoan toan ben phai cua lb_check, khong bi de len nhau
+        int startX = 390;
+        if (this->lb_check != nullptr && this->lb_check->Visible) {
+            int lbRight = (this->lb_check->Left + this->lb_check->Width) - this->pictureBox1->Left;
+            if (lbRight > 0) {
+                startX = Math::Max(startX, lbRight + 20);
+            }
+        }
+
+        // Ve duong phan cach thang dung giua vung thong bao va Truc quan hoa DSLK
+        Pen^ penSep = gcnew Pen(Color::FromArgb(210, 220, 230), 1.5f);
+        g->DrawLine(penSep, startX - 12, 6, startX - 12, startY + nodeH + 16);
+        delete penSep;
+
+        if (totalLines == 0) {
+            System::Drawing::Font^ f = gcnew System::Drawing::Font(L"Segoe UI", 10, FontStyle::Italic);
+            g->DrawString(L"Danh sách liên kết kép rỗng (head = tail = NULL)", f, Brushes::Gray, (float)startX, (float)(startY + 8));
+            return;
+        }
 
         System::Drawing::Font^ fontNode = gcnew System::Drawing::Font(L"Consolas", 8, FontStyle::Bold);
         System::Drawing::Font^ fontText = gcnew System::Drawing::Font(L"Segoe UI", 8, FontStyle::Regular);
@@ -2343,7 +2358,9 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
         penArrow->CustomEndCap = gcnew System::Drawing::Drawing2D::AdjustableArrowCap(4, 4);
         penArrow->CustomStartCap = gcnew System::Drawing::Drawing2D::AdjustableArrowCap(4, 4);
 
-        int maxDraw = Math::Min(totalLines, 8);
+        int availWidth = this->pictureBox1->Width - startX - 40;
+        int maxDraw = Math::Max(1, availWidth / (nodeW + gap));
+        maxDraw = Math::Min(totalLines, Math::Min(maxDraw, 8));
         Node* curr = coreDoc->getHead();
 
         for (int i = 0; i < maxDraw && curr != nullptr; ++i) {
@@ -2366,10 +2383,10 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             g->DrawString(displayText, fontText, Brushes::DarkBlue, (float)(x + 27), (float)(startY + 10));
 
             if (i == 0) {
-                g->DrawString(L"[HEAD]", fontNode, Brushes::Crimson, (float)(x + 30), (float)(startY - 11));
+                g->DrawString(L"[HEAD]", fontNode, Brushes::Crimson, (float)(x + 30), (float)(startY - 14));
             }
             if (curr == coreDoc->getTail() || i == totalLines - 1) {
-                g->DrawString(L"[TAIL]", fontNode, Brushes::Crimson, (float)(x + 30), (float)(startY + nodeH + 1));
+                g->DrawString(L"[TAIL]", fontNode, Brushes::Crimson, (float)(x + 30), (float)(startY + nodeH + 2));
             }
 
             if (i < maxDraw - 1 && curr->next != nullptr) {
@@ -2383,9 +2400,12 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
         }
 
         if (totalLines > maxDraw) {
-            int moreX = startX + maxDraw * (nodeW + gap) - 20;
+            int moreX = startX + maxDraw * (nodeW + gap) - 15;
             g->DrawString(L"... (" + (totalLines - maxDraw) + L" dòng nữa)", fontText, Brushes::DarkGray, (float)moreX, (float)(startY + 10));
         }
+
+        delete penBox;
+        delete penArrow;
     }
 #pragma endregion
 
