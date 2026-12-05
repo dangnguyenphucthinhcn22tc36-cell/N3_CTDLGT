@@ -743,6 +743,8 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->lb_trangthai->Size = System::Drawing::Size(93, 26);
             this->lb_trangthai->TabIndex = 10;
             this->lb_trangthai->Text = L"abcxyz..";
+            this->lb_trangthai->Cursor = System::Windows::Forms::Cursors::Hand;
+            this->lb_trangthai->ForeColor = System::Drawing::Color::RoyalBlue;
             this->lb_trangthai->Click += gcnew System::EventHandler(this, &CodeNote_N3::lb_trangthai_Click);
             // 
             // label10
@@ -2087,8 +2089,166 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             }
         }
     }
+    private:
+        PictureBox^ _stackVisPic = nullptr;
+        Label^ _stackVisInfo = nullptr;
+
+        System::Void stackVisPic_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+            if (undoManager == nullptr) return;
+            Graphics^ g = e->Graphics;
+            g->SmoothingMode = System::Drawing::Drawing2D::SmoothingMode::AntiAlias;
+
+            int undoCount = undoManager->getUndoCount();
+            int redoCount = undoManager->getRedoCount();
+            int maxK = undoManager->getMaxUndoSteps();
+
+            System::Drawing::Font^ fHdr = gcnew System::Drawing::Font(L"Segoe UI", 11, FontStyle::Bold);
+            System::Drawing::Font^ fItem = gcnew System::Drawing::Font(L"Consolas", 9.5f, FontStyle::Bold);
+            System::Drawing::Font^ fSub = gcnew System::Drawing::Font(L"Segoe UI", 8.5f, FontStyle::Regular);
+
+            Pen^ pUndo = gcnew Pen(Color::FromArgb(109, 40, 217), 2.0f);
+            Pen^ pRedo = gcnew Pen(Color::FromArgb(217, 119, 6), 2.0f);
+            Pen^ pBoxU = gcnew Pen(Color::FromArgb(124, 58, 237), 1.5f);
+            Pen^ pBoxR = gcnew Pen(Color::FromArgb(245, 158, 11), 1.5f);
+
+            int colW = 340;
+            int undoX = 28;
+            int redoX = 430;
+            int topY = 50;
+            int boxH = 42;
+            int gapY = 10;
+
+            String^ kTxt = (maxK == 0) ? L"Không giới hạn" : (L"Giới hạn K = " + maxK.ToString() + L" bước");
+            g->DrawString(L"undoStack (" + undoCount.ToString() + L" phần tử)  |  " + kTxt, fHdr, Brushes::Indigo, (float)undoX, 16.0f);
+            g->DrawString(L"redoStack (" + redoCount.ToString() + L" phần tử)", fHdr, Brushes::DarkOrange, (float)redoX, 16.0f);
+
+            g->DrawRectangle(pUndo, undoX - 10, topY - 8, colW + 20, Math::Max(260, undoCount * (boxH + gapY) + 30));
+            g->DrawRectangle(pRedo, redoX - 10, topY - 8, colW + 20, Math::Max(260, redoCount * (boxH + gapY) + 30));
+
+            if (undoCount == 0) {
+                g->DrawString(L"(Ngăn xếp Undo đang rỗng)", fSub, Brushes::Gray, (float)(undoX + 70), (float)(topY + 95));
+            } else {
+                for (int i = 0; i < undoCount; ++i) {
+                    std::string sum;
+                    uintptr_t sa = 0, pa = 0, na = 0;
+                    if (undoManager->getUndoVisualInfo(i, sum, sa, pa, na)) {
+                        int y = topY + i * (boxH + gapY);
+                        System::Drawing::Rectangle r(undoX, y, colW, boxH);
+                        g->FillRectangle(i == 0 ? Brushes::Lavender : Brushes::WhiteSmoke, r);
+                        g->DrawRectangle(pBoxU, r);
+
+                        String^ tag = L"";
+                        if (i == 0) tag += L" [topNode]";
+                        if (i == undoCount - 1) tag += L" [bottomNode]";
+                        String^ txt = ToSysString(sum) + tag;
+                        g->DrawString(txt, fItem, i == 0 ? Brushes::Indigo : Brushes::Black, (float)(undoX + 10), (float)(y + 12));
+                    }
+                }
+            }
+
+            if (redoCount == 0) {
+                g->DrawString(L"(Ngăn xếp Redo đang rỗng)", fSub, Brushes::Gray, (float)(redoX + 70), (float)(topY + 95));
+            } else {
+                for (int i = 0; i < redoCount; ++i) {
+                    std::string sum;
+                    uintptr_t sa = 0, pa = 0, na = 0;
+                    if (undoManager->getRedoVisualInfo(i, sum, sa, pa, na)) {
+                        int y = topY + i * (boxH + gapY);
+                        System::Drawing::Rectangle r(redoX, y, colW, boxH);
+                        g->FillRectangle(i == 0 ? Brushes::Cornsilk : Brushes::WhiteSmoke, r);
+                        g->DrawRectangle(pBoxR, r);
+
+                        String^ tag = (i == 0) ? L" [topNode]" : L"";
+                        String^ txt = ToSysString(sum) + tag;
+                        g->DrawString(txt, fItem, i == 0 ? Brushes::DarkOrange : Brushes::Black, (float)(redoX + 10), (float)(y + 12));
+                    }
+                }
+            }
+
+            delete pUndo; delete pRedo; delete pBoxU; delete pBoxR;
+            delete fHdr; delete fItem; delete fSub;
+        }
+
+        System::Void stackVisUndoBtn_Click(System::Object^ sender, System::EventArgs^ e) {
+            btn_undo_Click(sender, e);
+            if (_stackVisPic != nullptr) _stackVisPic->Invalidate();
+            if (_stackVisInfo != nullptr && undoManager != nullptr) {
+                _stackVisInfo->Text = L"Đã Pop đỉnh undoStack -> đảo thao tác -> đẩy sang đỉnh redoStack! (Undo: " +
+                    undoManager->getUndoCount().ToString() + L" | Redo: " + undoManager->getRedoCount().ToString() + L")";
+            }
+        }
+
+        System::Void stackVisRedoBtn_Click(System::Object^ sender, System::EventArgs^ e) {
+            btn_redo_Click(sender, e);
+            if (_stackVisPic != nullptr) _stackVisPic->Invalidate();
+            if (_stackVisInfo != nullptr && undoManager != nullptr) {
+                _stackVisInfo->Text = L"Đã Pop đỉnh redoStack -> áp dụng lại -> đẩy về đỉnh undoStack! (Undo: " +
+                    undoManager->getUndoCount().ToString() + L" | Redo: " + undoManager->getRedoCount().ToString() + L")";
+            }
+        }
+
     private: System::Void lb_trangthai_Click(System::Object^ sender, System::EventArgs^ e) {
         UpdateUndoRedoUI();
+        if (undoManager == nullptr) return;
+
+        Form^ dlg = gcnew Form();
+        dlg->Text = L"Trực quan hóa 2 Ngăn xếp Undo / Redo (ActionStack Deque)";
+        dlg->Size = System::Drawing::Size(835, 510);
+        dlg->StartPosition = FormStartPosition::CenterParent;
+        dlg->BackColor = Color::White;
+
+        Panel^ topBar = gcnew Panel();
+        topBar->Dock = DockStyle::Top;
+        topBar->Height = 52;
+        topBar->BackColor = Color::FromArgb(241, 245, 249);
+
+        Button^ bUndo = gcnew Button();
+        bUndo->Text = L"◀ Hoàn tác 1 bước (Pop Undo → Redo)";
+        bUndo->Location = System::Drawing::Point(16, 10);
+        bUndo->Size = System::Drawing::Size(240, 32);
+        bUndo->BackColor = Color::FromArgb(109, 40, 217);
+        bUndo->ForeColor = Color::White;
+        bUndo->FlatStyle = FlatStyle::Flat;
+        bUndo->Click += gcnew System::EventHandler(this, &CodeNote_N3::stackVisUndoBtn_Click);
+
+        Button^ bRedo = gcnew Button();
+        bRedo->Text = L"Làm lại 1 bước (Pop Redo → Undo) ▶";
+        bRedo->Location = System::Drawing::Point(268, 10);
+        bRedo->Size = System::Drawing::Size(240, 32);
+        bRedo->BackColor = Color::FromArgb(217, 119, 6);
+        bRedo->ForeColor = Color::White;
+        bRedo->FlatStyle = FlatStyle::Flat;
+        bRedo->Click += gcnew System::EventHandler(this, &CodeNote_N3::stackVisRedoBtn_Click);
+
+        _stackVisInfo = gcnew Label();
+        _stackVisInfo->Location = System::Drawing::Point(520, 8);
+        _stackVisInfo->Size = System::Drawing::Size(290, 36);
+        _stackVisInfo->Text = L"Bấm 2 nút bên trái để xem từng Node nhảy giữa 2 Stack!";
+        _stackVisInfo->ForeColor = Color::FromArgb(30, 41, 59);
+
+        topBar->Controls->Add(bUndo);
+        topBar->Controls->Add(bRedo);
+        topBar->Controls->Add(_stackVisInfo);
+
+        Panel^ pnl = gcnew Panel();
+        pnl->Dock = DockStyle::Fill;
+        pnl->AutoScroll = true;
+        pnl->BackColor = Color::White;
+
+        int maxRows = Math::Max(undoManager->getUndoCount(), undoManager->getRedoCount());
+        _stackVisPic = gcnew PictureBox();
+        _stackVisPic->Location = System::Drawing::Point(0, 0);
+        _stackVisPic->Size = System::Drawing::Size(800, Math::Max(380, maxRows * 52 + 80));
+        _stackVisPic->BackColor = Color::White;
+        _stackVisPic->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &CodeNote_N3::stackVisPic_Paint);
+
+        pnl->Controls->Add(_stackVisPic);
+        dlg->Controls->Add(pnl);
+        dlg->Controls->Add(topBar);
+        dlg->ShowDialog(this);
+
+        _stackVisPic = nullptr;
+        _stackVisInfo = nullptr;
     }
     private: System::Void richTextBox_code_KeyDown(System::Object^ sender, System::Windows::Forms::KeyEventArgs^ e) {
         if (e->Control && !e->Alt && !e->Shift) {
