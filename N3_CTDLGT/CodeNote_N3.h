@@ -147,6 +147,8 @@ namespace N3CTDLGT {
 			lastCursorPos = new TextPosition(0, 0);
 			_isApplyingUndoRedo = false;
 			this->pictureBox1->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &CodeNote_N3::pictureBox1_Paint);
+			this->pictureBox1->Click += gcnew System::EventHandler(this, &CodeNote_N3::pictureBox1_Click);
+			this->pictureBox1->Cursor = System::Windows::Forms::Cursors::Hand;
 			this->richTextBox_code->SelectionChanged += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_SelectionChanged);
 			this->richTextBox_code->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &CodeNote_N3::richTextBox_code_KeyDown);
 			UpdateUndoRedoUI();
@@ -1281,14 +1283,15 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             // lb_check
             // 
             this->lb_check->BackColor = System::Drawing::SystemColors::Control;
-            this->lb_check->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+            this->lb_check->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lb_check->ForeColor = System::Drawing::Color::Green;
             this->lb_check->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lb_check.Image")));
             this->lb_check->ImageAlign = System::Drawing::ContentAlignment::MiddleLeft;
-            this->lb_check->Location = System::Drawing::Point(30, 955);
+            this->lb_check->Location = System::Drawing::Point(30, 952);
             this->lb_check->Name = L"lb_check";
-            this->lb_check->Size = System::Drawing::Size(340, 30);
+            this->lb_check->Padding = System::Windows::Forms::Padding(28, 0, 4, 0);
+            this->lb_check->Size = System::Drawing::Size(345, 52);
             this->lb_check->TabIndex = 19;
             this->lb_check->Text = L"Kiểm tra cú pháp thành công!";
             this->lb_check->TextAlign = System::Drawing::ContentAlignment::MiddleLeft;
@@ -1376,16 +1379,16 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             // 
             // label32
             // 
-            this->label32->AutoSize = true;
+            this->label32->AutoSize = false;
             this->label32->BackColor = System::Drawing::Color::LightGray;
             this->label32->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label32->Location = System::Drawing::Point(1327, 1166);
+            this->label32->Location = System::Drawing::Point(1210, 1166);
             this->label32->Name = L"label32";
-            this->label32->Size = System::Drawing::Size(169, 23);
+            this->label32->Size = System::Drawing::Size(286, 23);
             this->label32->TabIndex = 102;
             this->label32->Text = L"Limit undo: x bước";
-            this->label32->TextAlign = System::Drawing::ContentAlignment::TopRight;
+            this->label32->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
             this->label32->Click += gcnew System::EventHandler(this, &CodeNote_N3::lb_limit_undo_Click);
             // 
             // tsb_thoat
@@ -1522,12 +1525,20 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
 
     private: System::Void tsb_find_Click(System::Object^ sender, System::EventArgs^ e) {
         this->txt_tukhoa->Focus();
-        btn_timkiem_Click(sender, e);
+        if (!String::IsNullOrEmpty(this->txt_tukhoa->Text)) {
+            btn_timkiem_Click(sender, e);
+        } else {
+            this->lb_check->Text = L"Nhập từ khóa bên phải rồi bấm Tìm kiếm";
+        }
     }
 
     private: System::Void tsb_thaythe_Click(System::Object^ sender, System::EventArgs^ e) {
-        this->txt_thaythe->Focus();
-        btn_thaythe_Click(sender, e);
+        if (!String::IsNullOrEmpty(this->txt_tukhoa->Text)) {
+            btn_thaythe_Click(sender, e);
+        } else {
+            this->txt_tukhoa->Focus();
+            this->lb_check->Text = L"Nhập từ khóa cần thay thế ở bên phải";
+        }
     }
 
     private: System::Void tsb_thongke_Click(System::Object^ sender, System::EventArgs^ e) {
@@ -2401,11 +2412,110 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
 
         if (totalLines > maxDraw) {
             int moreX = startX + maxDraw * (nodeW + gap) - 15;
-            g->DrawString(L"... (" + (totalLines - maxDraw) + L" dòng nữa)", fontText, Brushes::DarkGray, (float)moreX, (float)(startY + 10));
+            g->DrawString(L"... (" + (totalLines - maxDraw) + L" dòng nữa)", fontText, Brushes::DarkGray, (float)moreX, (float)(startY + 2));
+            g->DrawString(L"[Bấm để xem hết]", fontNode, Brushes::RoyalBlue, (float)moreX, (float)(startY + 20));
         }
 
         delete penBox;
         delete penArrow;
+    }
+
+    private: System::Void fullDslkPic_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+        if (coreDoc == nullptr) return;
+        Graphics^ g = e->Graphics;
+        g->SmoothingMode = System::Drawing::Drawing2D::SmoothingMode::AntiAlias;
+
+        int totalLines = coreDoc->getSize();
+        int nodeW = 128;
+        int nodeH = 42;
+        int gapX = 38;
+        int gapY = 44;
+        int perRow = 6;
+        int marginX = 24;
+        int marginY = 30;
+
+        System::Drawing::Font^ fontNode = gcnew System::Drawing::Font(L"Consolas", 8, FontStyle::Bold);
+        System::Drawing::Font^ fontText = gcnew System::Drawing::Font(L"Segoe UI", 8, FontStyle::Regular);
+        Pen^ penBox = gcnew Pen(Color::FromArgb(37, 99, 235), 1.5f);
+        Pen^ penArrow = gcnew Pen(Color::FromArgb(234, 88, 12), 2.0f);
+        penArrow->CustomEndCap = gcnew System::Drawing::Drawing2D::AdjustableArrowCap(4, 4);
+        penArrow->CustomStartCap = gcnew System::Drawing::Drawing2D::AdjustableArrowCap(4, 4);
+
+        Node* curr = coreDoc->getHead();
+        for (int i = 0; i < totalLines && curr != nullptr; ++i) {
+            int row = i / perRow;
+            int col = i % perRow;
+            int x = marginX + col * (nodeW + gapX);
+            int y = marginY + row * (nodeH + gapY);
+
+            System::Drawing::Rectangle rect(x, y, nodeW, nodeH);
+            g->FillRectangle(Brushes::AliceBlue, rect);
+            g->DrawRectangle(penBox, rect);
+
+            g->DrawLine(Pens::LightSlateGray, x + 24, y, x + 24, y + nodeH);
+            g->DrawLine(Pens::LightSlateGray, x + nodeW - 24, y, x + nodeW - 24, y + nodeH);
+
+            g->DrawString(L"P", fontNode, Brushes::DarkSlateGray, (float)(x + 6), (float)(y + 13));
+            g->DrawString(L"N", fontNode, Brushes::DarkSlateGray, (float)(x + nodeW - 18), (float)(y + 13));
+
+            std::string lineStr = curr->lineData;
+            if (lineStr.length() > 8) lineStr = lineStr.substr(0, 7) + "..";
+            if (lineStr.empty()) lineStr = "(rong)";
+            String^ displayText = gcnew String(lineStr.c_str());
+            g->DrawString(displayText, fontText, Brushes::DarkBlue, (float)(x + 27), (float)(y + 13));
+
+            g->DrawString(L"#" + (i + 1).ToString(), fontText, Brushes::Gray, (float)(x + 4), (float)(y - 16));
+            if (i == 0) {
+                g->DrawString(L"[HEAD]", fontNode, Brushes::Crimson, (float)(x + 42), (float)(y - 16));
+            }
+            if (curr == coreDoc->getTail() || i == totalLines - 1) {
+                g->DrawString(L"[TAIL]", fontNode, Brushes::Crimson, (float)(x + 42), (float)(y + nodeH + 3));
+            }
+
+            if (curr->next != nullptr && col < perRow - 1) {
+                int ax1 = x + nodeW + 2;
+                int ax2 = x + nodeW + gapX - 2;
+                int ay = y + nodeH / 2;
+                g->DrawLine(penArrow, ax1, ay, ax2, ay);
+            }
+
+            curr = curr->next;
+        }
+
+        delete penBox;
+        delete penArrow;
+        delete fontNode;
+        delete fontText;
+    }
+
+    private: System::Void pictureBox1_Click(System::Object^ sender, System::EventArgs^ e) {
+        if (coreDoc == nullptr) return;
+        int totalLines = coreDoc->getSize();
+        int perRow = 6;
+        int rows = Math::Max(1, (totalLines + perRow - 1) / perRow);
+        int canvasW = 24 * 2 + perRow * (128 + 38);
+        int canvasH = 30 * 2 + rows * (42 + 44) + 20;
+
+        Form^ dlg = gcnew Form();
+        dlg->Text = L"Toàn bộ Danh sách liên kết kép (" + totalLines.ToString() + L" dòng: HEAD -> TAIL)";
+        dlg->Size = System::Drawing::Size(1060, 540);
+        dlg->StartPosition = FormStartPosition::CenterParent;
+        dlg->BackColor = Color::White;
+
+        Panel^ pnl = gcnew Panel();
+        pnl->Dock = DockStyle::Fill;
+        pnl->AutoScroll = true;
+        pnl->BackColor = Color::White;
+
+        PictureBox^ pic = gcnew PictureBox();
+        pic->Location = System::Drawing::Point(0, 0);
+        pic->Size = System::Drawing::Size(canvasW, canvasH);
+        pic->BackColor = Color::White;
+        pic->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &CodeNote_N3::fullDslkPic_Paint);
+
+        pnl->Controls->Add(pic);
+        dlg->Controls->Add(pnl);
+        dlg->ShowDialog(this);
     }
 #pragma endregion
 
