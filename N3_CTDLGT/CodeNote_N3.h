@@ -151,6 +151,8 @@ namespace N3CTDLGT {
 			this->pictureBox1->Cursor = System::Windows::Forms::Cursors::Hand;
 			this->richTextBox_code->SelectionChanged += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_SelectionChanged);
 			this->richTextBox_code->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &CodeNote_N3::richTextBox_code_KeyDown);
+			this->lb_trangthai->Location = System::Drawing::Point(14, 102);
+			this->lb_trangthai->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold));
 			UpdateUndoRedoUI();
 			UpdateSyntaxBracketUI();
 #pragma endregion
@@ -2136,10 +2138,17 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
                         g->DrawRectangle(pBoxU, r);
 
                         String^ tag = L"";
-                        if (i == 0) tag += L" [topNode]";
-                        if (i == undoCount - 1) tag += L" [bottomNode]";
+                        if (i == 0 && i == undoCount - 1) tag = L" [TOP/BOT]";
+                        else if (i == 0) tag = L" [TOP]";
+                        else if (i == undoCount - 1) tag = L" [BOT]";
                         String^ txt = ToSysString(sum) + tag;
-                        g->DrawString(txt, fItem, i == 0 ? Brushes::Indigo : Brushes::Black, (float)(undoX + 10), (float)(y + 12));
+                        System::Drawing::StringFormat^ sf = gcnew System::Drawing::StringFormat();
+                        sf->Trimming = System::Drawing::StringTrimming::EllipsisCharacter;
+                        sf->FormatFlags = System::Drawing::StringFormatFlags::NoWrap;
+                        sf->LineAlignment = System::Drawing::StringAlignment::Center;
+                        System::Drawing::RectangleF rf((float)(undoX + 10), (float)y, (float)(colW - 20), (float)boxH);
+                        g->DrawString(txt, fItem, i == 0 ? Brushes::Indigo : Brushes::Black, rf, sf);
+                        delete sf;
                     }
                 }
             }
@@ -2617,10 +2626,16 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             g->DrawString(L"N", fontNode, Brushes::DarkSlateGray, (float)(x + nodeW - 18), (float)(y + 13));
 
             std::string lineStr = curr->lineData;
-            if (lineStr.length() > 8) lineStr = lineStr.substr(0, 7) + "..";
             if (lineStr.empty()) lineStr = "(rong)";
             String^ displayText = gcnew String(lineStr.c_str());
-            g->DrawString(displayText, fontText, Brushes::DarkBlue, (float)(x + 27), (float)(y + 13));
+            System::Drawing::StringFormat^ sf = gcnew System::Drawing::StringFormat();
+            sf->Trimming = System::Drawing::StringTrimming::EllipsisCharacter;
+            sf->FormatFlags = System::Drawing::StringFormatFlags::NoWrap;
+            sf->LineAlignment = System::Drawing::StringAlignment::Center;
+            sf->Alignment = System::Drawing::StringAlignment::Center;
+            System::Drawing::RectangleF rf((float)(x + 25), (float)y, (float)(nodeW - 50), (float)nodeH);
+            g->DrawString(displayText, fontText, Brushes::DarkBlue, rf, sf);
+            delete sf;
 
             g->DrawString(L"#" + (i + 1).ToString(), fontText, Brushes::Gray, (float)(x + 4), (float)(y - 16));
             if (i == 0) {
