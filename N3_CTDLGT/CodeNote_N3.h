@@ -346,6 +346,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->tsb_thaythe = (gcnew System::Windows::Forms::ToolStripButton());
             this->tsb_thongke = (gcnew System::Windows::Forms::ToolStripButton());
             this->tsb_check = (gcnew System::Windows::Forms::ToolStripButton());
+            this->tsb_thoat = (gcnew System::Windows::Forms::ToolStripButton());
             this->thêmToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
             this->textBox2 = (gcnew System::Windows::Forms::TextBox());
             this->chỉnhSửaToolStripMenuItem = (gcnew System::Windows::Forms::ToolStripMenuItem());
@@ -411,7 +412,6 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->label22 = (gcnew System::Windows::Forms::Label());
             this->label31 = (gcnew System::Windows::Forms::Label());
             this->label32 = (gcnew System::Windows::Forms::Label());
-            this->tsb_thoat = (gcnew System::Windows::Forms::ToolStripButton());
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox2))->BeginInit();
             (cli::safe_cast<System::ComponentModel::ISupportInitialize^>(this->pictureBox1))->BeginInit();
             this->toolStrip1->SuspendLayout();
@@ -531,7 +531,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             });
             this->toolStrip1->Location = System::Drawing::Point(0, 36);
             this->toolStrip1->Name = L"toolStrip1";
-            this->toolStrip1->Size = System::Drawing::Size(1157, 58);
+            this->toolStrip1->Size = System::Drawing::Size(1111, 58);
             this->toolStrip1->TabIndex = 76;
             this->toolStrip1->Text = L"toolStrip1";
             // 
@@ -630,6 +630,18 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->tsb_check->Text = L"Kiểm tra ngoặc";
             this->tsb_check->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageAboveText;
             this->tsb_check->Click += gcnew System::EventHandler(this, &CodeNote_N3::tsb_check_Click);
+            // 
+            // tsb_thoat
+            // 
+            this->tsb_thoat->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
+                static_cast<System::Byte>(0)));
+            this->tsb_thoat->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"tsb_thoat.Image")));
+            this->tsb_thoat->ImageTransparentColor = System::Drawing::Color::Magenta;
+            this->tsb_thoat->Name = L"tsb_thoat";
+            this->tsb_thoat->Size = System::Drawing::Size(72, 53);
+            this->tsb_thoat->Text = L"Thoát";
+            this->tsb_thoat->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageAboveText;
+            this->tsb_thoat->Click += gcnew System::EventHandler(this, &CodeNote_N3::tsb_thoat_Click);
             // 
             // thêmToolStripMenuItem
             // 
@@ -736,15 +748,15 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             // lb_trangthai
             // 
             this->lb_trangthai->AutoSize = true;
+            this->lb_trangthai->Cursor = System::Windows::Forms::Cursors::Hand;
             this->lb_trangthai->Font = (gcnew System::Drawing::Font(L"Times New Roman", 12, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
+            this->lb_trangthai->ForeColor = System::Drawing::Color::RoyalBlue;
             this->lb_trangthai->Location = System::Drawing::Point(124, 73);
             this->lb_trangthai->Name = L"lb_trangthai";
             this->lb_trangthai->Size = System::Drawing::Size(93, 26);
             this->lb_trangthai->TabIndex = 10;
             this->lb_trangthai->Text = L"abcxyz..";
-            this->lb_trangthai->Cursor = System::Windows::Forms::Cursors::Hand;
-            this->lb_trangthai->ForeColor = System::Drawing::Color::RoyalBlue;
             this->lb_trangthai->Click += gcnew System::EventHandler(this, &CodeNote_N3::lb_trangthai_Click);
             // 
             // label10
@@ -1232,7 +1244,6 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             // 
             // label28
             // 
-            this->label28->AutoSize = false;
             this->label28->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->label28->Location = System::Drawing::Point(55, 18);
@@ -1381,29 +1392,16 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             // 
             // label32
             // 
-            this->label32->AutoSize = false;
             this->label32->BackColor = System::Drawing::Color::LightGray;
             this->label32->Font = (gcnew System::Drawing::Font(L"Times New Roman", 10, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
-            this->label32->Location = System::Drawing::Point(1210, 1166);
+            this->label32->Location = System::Drawing::Point(1331, 1166);
             this->label32->Name = L"label32";
-            this->label32->Size = System::Drawing::Size(286, 23);
+            this->label32->Size = System::Drawing::Size(169, 23);
             this->label32->TabIndex = 102;
             this->label32->Text = L"Limit undo: x bước";
             this->label32->TextAlign = System::Drawing::ContentAlignment::MiddleRight;
             this->label32->Click += gcnew System::EventHandler(this, &CodeNote_N3::lb_limit_undo_Click);
-            // 
-            // tsb_thoat
-            // 
-            this->tsb_thoat->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
-                static_cast<System::Byte>(0)));
-            this->tsb_thoat->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"tsb_thoat.Image")));
-            this->tsb_thoat->ImageTransparentColor = System::Drawing::Color::Magenta;
-            this->tsb_thoat->Name = L"tsb_thoat";
-            this->tsb_thoat->Size = System::Drawing::Size(72, 53);
-            this->tsb_thoat->Text = L"Thoát";
-            this->tsb_thoat->TextImageRelation = System::Windows::Forms::TextImageRelation::ImageAboveText;
-            this->tsb_thoat->Click += gcnew System::EventHandler(this, &CodeNote_N3::tsb_thoat_Click);
             // 
             // CodeNote_N3
             // 
@@ -2111,16 +2109,16 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             Pen^ pBoxU = gcnew Pen(Color::FromArgb(124, 58, 237), 1.5f);
             Pen^ pBoxR = gcnew Pen(Color::FromArgb(245, 158, 11), 1.5f);
 
-            int colW = 340;
-            int undoX = 28;
-            int redoX = 430;
+            int colW = 420;
+            int undoX = 24;
+            int redoX = 490;
             int topY = 50;
             int boxH = 42;
             int gapY = 10;
 
-            String^ kTxt = (maxK == 0) ? L"Không giới hạn" : (L"Giới hạn K = " + maxK.ToString() + L" bước");
-            g->DrawString(L"undoStack (" + undoCount.ToString() + L" phần tử)  |  " + kTxt, fHdr, Brushes::Indigo, (float)undoX, 16.0f);
-            g->DrawString(L"redoStack (" + redoCount.ToString() + L" phần tử)", fHdr, Brushes::DarkOrange, (float)redoX, 16.0f);
+            String^ kTxt = (maxK == 0) ? L"K = ∞" : (L"K = " + maxK.ToString());
+            g->DrawString(L"undoStack (" + undoCount.ToString() + L")  •  " + kTxt, fHdr, Brushes::Indigo, (float)undoX, 16.0f);
+            g->DrawString(L"redoStack (" + redoCount.ToString() + L")", fHdr, Brushes::DarkOrange, (float)redoX, 16.0f);
 
             g->DrawRectangle(pUndo, undoX - 10, topY - 8, colW + 20, Math::Max(260, undoCount * (boxH + gapY) + 30));
             g->DrawRectangle(pRedo, redoX - 10, topY - 8, colW + 20, Math::Max(260, redoCount * (boxH + gapY) + 30));
@@ -2193,7 +2191,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
 
         Form^ dlg = gcnew Form();
         dlg->Text = L"Trực quan hóa 2 Ngăn xếp Undo / Redo (ActionStack Deque)";
-        dlg->Size = System::Drawing::Size(835, 510);
+        dlg->Size = System::Drawing::Size(980, 540);
         dlg->StartPosition = FormStartPosition::CenterParent;
         dlg->BackColor = Color::White;
 
@@ -2203,26 +2201,26 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
         topBar->BackColor = Color::FromArgb(241, 245, 249);
 
         Button^ bUndo = gcnew Button();
-        bUndo->Text = L"◀ Hoàn tác 1 bước (Pop Undo → Redo)";
+        bUndo->Text = L"◀ Hoàn tác (Pop Undo → Redo)";
         bUndo->Location = System::Drawing::Point(16, 10);
-        bUndo->Size = System::Drawing::Size(240, 32);
+        bUndo->Size = System::Drawing::Size(245, 32);
         bUndo->BackColor = Color::FromArgb(109, 40, 217);
         bUndo->ForeColor = Color::White;
         bUndo->FlatStyle = FlatStyle::Flat;
         bUndo->Click += gcnew System::EventHandler(this, &CodeNote_N3::stackVisUndoBtn_Click);
 
         Button^ bRedo = gcnew Button();
-        bRedo->Text = L"Làm lại 1 bước (Pop Redo → Undo) ▶";
-        bRedo->Location = System::Drawing::Point(268, 10);
-        bRedo->Size = System::Drawing::Size(240, 32);
+        bRedo->Text = L"Làm lại (Pop Redo → Undo) ▶";
+        bRedo->Location = System::Drawing::Point(272, 10);
+        bRedo->Size = System::Drawing::Size(245, 32);
         bRedo->BackColor = Color::FromArgb(217, 119, 6);
         bRedo->ForeColor = Color::White;
         bRedo->FlatStyle = FlatStyle::Flat;
         bRedo->Click += gcnew System::EventHandler(this, &CodeNote_N3::stackVisRedoBtn_Click);
 
         _stackVisInfo = gcnew Label();
-        _stackVisInfo->Location = System::Drawing::Point(520, 8);
-        _stackVisInfo->Size = System::Drawing::Size(290, 36);
+        _stackVisInfo->Location = System::Drawing::Point(530, 8);
+        _stackVisInfo->Size = System::Drawing::Size(415, 36);
         _stackVisInfo->Text = L"Bấm 2 nút bên trái để xem từng Node nhảy giữa 2 Stack!";
         _stackVisInfo->ForeColor = Color::FromArgb(30, 41, 59);
 
@@ -2238,7 +2236,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
         int maxRows = Math::Max(undoManager->getUndoCount(), undoManager->getRedoCount());
         _stackVisPic = gcnew PictureBox();
         _stackVisPic->Location = System::Drawing::Point(0, 0);
-        _stackVisPic->Size = System::Drawing::Size(800, Math::Max(380, maxRows * 52 + 80));
+        _stackVisPic->Size = System::Drawing::Size(945, Math::Max(400, maxRows * 52 + 80));
         _stackVisPic->BackColor = Color::White;
         _stackVisPic->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &CodeNote_N3::stackVisPic_Paint);
 
