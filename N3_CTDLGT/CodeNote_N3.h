@@ -2040,6 +2040,41 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
         std::string replacement = ToStdString(this->txt_thaythe->Text);
         bool matchCase = this->rb_hoa_thuong->Checked;
 
+        if (!this->checkbox_findall->Checked) {
+            int selStart = this->richTextBox_code->SelectionStart;
+            int targetLine = -1;
+            int targetCol = -1;
+
+            StringComparison cmp = matchCase ? StringComparison::Ordinal : StringComparison::OrdinalIgnoreCase;
+            if (this->richTextBox_code->SelectionLength > 0 &&
+                String::Equals(this->richTextBox_code->SelectedText, this->txt_tukhoa->Text, cmp)) {
+                targetLine = this->richTextBox_code->GetLineFromCharIndex(selStart);
+                targetCol = selStart - this->richTextBox_code->GetFirstCharIndexFromLine(targetLine);
+            } else {
+                int curLine = this->richTextBox_code->GetLineFromCharIndex(selStart);
+                int curCol = selStart - this->richTextBox_code->GetFirstCharIndexFromLine(curLine);
+                if (curCol > 0) curCol--;
+                if (!coreDoc->findNext(target, curLine, curCol, targetLine, targetCol, matchCase)) {
+                    targetLine = -1;
+                    targetCol = -1;
+                }
+            }
+
+            if (targetLine >= 0 && coreDoc->replaceAt(targetLine, targetCol, (int)target.length(), replacement)) {
+                this->richTextBox_code->Text = ToSysString(coreDoc->getAllText());
+                int newIdx = this->richTextBox_code->GetFirstCharIndexFromLine(targetLine) + targetCol;
+                if (newIdx >= 0 && newIdx + this->txt_thaythe->Text->Length <= this->richTextBox_code->Text->Length) {
+                    this->richTextBox_code->Select(newIdx, this->txt_thaythe->Text->Length);
+                }
+                this->lb_check->Text = L"Đã thay thế 1 vị trí tại Dòng " + (targetLine + 1).ToString() + L", Cột " + (targetCol + 1).ToString() + L"!";
+                UpdateStatisticsUI();
+                this->pictureBox1->Invalidate();
+            } else {
+                this->lb_check->Text = L"Không tìm thấy từ khóa '" + this->txt_tukhoa->Text + L"' để thay thế!";
+            }
+            return;
+        }
+
         int count = coreDoc->replaceAll(target, replacement, matchCase);
 
         if (count > 0) {
