@@ -1,0 +1,1747 @@
+% !TeX program = xelatex
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  12pt,
+]{report}
+\usepackage{xcolor}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+  \setmainfont[]{Latin Modern Roman}
+  \setmonofont[]{Latin Modern Mono}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\usepackage{setspace}
+\setstretch{1.05}
+\usepackage{titlesec}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\usepackage{fvextra}
+\fvset{breaklines=true,fontsize=\small}
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\contentsname}{Mục lục}
+\renewcommand{\figurename}{Hình}
+\renewcommand{\tablename}{Bảng}
+\emergencystretch=3em
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\usepackage{tikz}
+\input{khung_bia.tex}
+
+\begin{document}
+
+\input{bia_baocao.tex}
+
+\section{DANH SÁCH VÀ PHÂN CÔNG THÀNH
+VIÊN}\label{danh-suxe1ch-vuxe0-phuxe2n-cuxf4ng-thuxe0nh-viuxean}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2900}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2200}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3900}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Thành viên
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Họ và tên
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MSSV
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Nhiệm vụ được phân công
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+TV1 & Đặng Nguyễn Phúc Thịnh & 075207016890 & Giao diện Windows Forms, tích hợp tầng lõi, trực quan hóa và tổng hợp PPT \\
+TV2 & Trần Quý Minh Thiện & 079207025398 & Danh sách liên kết kép, chỉnh
+sửa, tìm kiếm và thay thế \\
+TV3 & Dương Đình Phúc & 079202017784 & ActionStack, Undo/Redo, giới hạn lịch sử và lõi kiểm tra ngoặc \\
+TV4 & Lê Quang Thắng & 051207020740 & Dữ liệu, kiểm thử, đo thời gian, phân tích và báo cáo LaTeX \\
+\end{longtable}
+
+\section{MỤC LỤC}\label{mux1ee5c-lux1ee5c}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Giới thiệu đề tài.
+\item
+  Cơ sở lý thuyết.
+\item
+  Phân tích và thiết kế.
+\item
+  Cài đặt và phân tích thuật toán.
+\item
+  Kiểm thử và thực nghiệm.
+\item
+  Kết luận và hướng phát triển.
+\item
+  Tài liệu và nguồn đối chiếu.
+\item
+  Phụ lục và minh chứng.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\chapter{CHƯƠNG 1. GIỚI THIỆU ĐỀ
+TÀI}\label{chux1b0ux1a1ng-1.-giux1edbi-thiux1ec7u-ux111ux1ec1-tuxe0i}
+
+\section{1.1. Lý do lựa chọn đề
+tài}\label{luxfd-do-lux1ef1a-chux1ecdn-ux111ux1ec1-tuxe0i}
+
+Trình soạn thảo văn bản là công cụ thường xuyên được sử dụng trong học
+tập và lập trình. Trong quá trình chỉnh sửa, người dùng có thể nhập sai,
+xóa nhầm hoặc thay đổi một đoạn nội dung. Chức năng hoàn tác (Undo) và
+làm lại (Redo) giúp người dùng khôi phục những thay đổi này.
+
+Nhóm lựa chọn đề tài ``Trình soạn thảo văn bản có Undo/Redo'' và đặt tên
+ứng dụng là CodeNote. Đề tài tạo điều kiện vận dụng danh sách liên kết
+kép để quản lý các dòng văn bản, đồng thời sử dụng ngăn xếp để quản lý
+lịch sử thao tác.
+
+Đối với nội dung mã nguồn, kiểm tra tính cân bằng của các cặp ngoặc là
+một tiện ích phù hợp. Chức năng này cũng là một ứng dụng điển hình của
+cấu trúc ngăn xếp.
+
+\section{1.2. Mục tiêu}\label{mux1ee5c-tiuxeau}
+
+Các mục tiêu của dự án gồm:
+
+\begin{itemize}
+\item
+  Quản lý các dòng văn bản bằng danh sách liên kết kép.
+\item
+  Hỗ trợ chèn, xóa, tách dòng và gộp dòng.
+\item
+  Hỗ trợ tìm kiếm và thay thế nội dung.
+\item
+  Xây dựng cơ chế Undo/Redo bằng cấu trúc tự cài đặt.
+\item
+  Giới hạn số bước hoàn tác được lưu trong lịch sử.
+\item
+  Kiểm tra tính cân bằng của các cặp ngoặc (), {[}{]} và \{\}.
+\item
+  Xây dựng giao diện Windows Forms bằng C++/CLI.
+\item
+  Kiểm thử chức năng và đánh giá thời gian thực hiện.
+\end{itemize}
+
+Đây là các mục tiêu của đề tài. Mức độ hoàn thành từng mục được xác định
+bằng mã nguồn và kết quả kiểm thử thực tế.
+
+\section{1.3. Phạm vi thực hiện}\label{phux1ea1m-vi-thux1ef1c-hiux1ec7n}
+
+Ứng dụng tập trung vào soạn thảo văn bản và các đoạn mã nguồn. Giao diện
+sử dụng Windows Forms C++/CLI, trong khi tầng lõi quản lý văn bản được
+tổ chức riêng bằng C++.
+
+Các cấu trúc dữ liệu chính được tự cài đặt bằng con trỏ. Không sử dụng
+std::vector, std::list hoặc std::stack để thay thế phần cấu trúc dữ liệu
+được yêu cầu. Chức năng Undo/Redo cần được xây dựng riêng, không sử dụng
+Undo có sẵn của Windows Forms thay cho thuật toán của nhóm.
+
+Kiểm tra ngoặc chỉ xác định sự phù hợp của các cặp ngoặc trong phạm vi
+mà chương trình hỗ trợ. Chức năng này không thay thế trình biên dịch
+hoặc bộ kiểm tra toàn bộ cú pháp của một ngôn ngữ lập trình.
+
+\section{1.4. Phương pháp thực
+hiện}\label{phux1b0ux1a1ng-phuxe1p-thux1ef1c-hiux1ec7n}
+
+Nhóm chia công việc thành các phần: thiết kế giao diện, quản lý văn bản,
+quản lý lịch sử và kiểm thử.
+
+Các thành phần được xây dựng độc lập trước khi tích hợp. Phần kiểm thử
+chức năng sử dụng các ca có đầu vào, thao tác và kết quả mong đợi rõ
+ràng.
+
+Dữ liệu thực nghiệm gồm tệp mẫu 30 dòng và các tệp lớn 10.000, 20.000,
+50.000 dòng. Thời gian xử lý được dự kiến đo bằng std::chrono. Việc phân
+tích hiệu năng phải dựa trên kết quả chạy thực tế trong điều kiện được
+ghi nhận.
+
+\chapter{CHƯƠNG 2. CƠ SỞ LÝ
+THUYẾT}\label{chux1b0ux1a1ng-2.-cux1a1-sux1edf-luxfd-thuyux1ebft}
+
+\section{2.1. Danh sách liên kết
+kép}\label{danh-suxe1ch-liuxean-kux1ebft-kuxe9p}
+
+Danh sách liên kết kép gồm các nút được kết nối theo hai chiều. Mỗi nút
+chứa dữ liệu, con trỏ đến nút trước và con trỏ đến nút sau.
+
+Trong CodeNote, một nút đại diện cho một dòng văn bản. Cấu trúc Node
+trong mã nguồn gồm:
+
+\begin{itemize}
+\item
+  lineData: nội dung dòng, sử dụng std::string.
+\item
+  prev: con trỏ đến dòng trước.
+\item
+  next: con trỏ đến dòng sau.
+\end{itemize}
+
+Lớp DoublyLinkedList quản lý head, tail và size, tương ứng với nút đầu,
+nút cuối và số dòng hiện tại.
+
+Ví dụ:
+
+NULL \textless- {[}Dòng 1{]} \textless-\textgreater{} {[}Dòng 2{]}
+\textless-\textgreater{} {[}Dòng 3{]} -\textgreater{} NULL
+
+Danh sách cho phép duyệt theo cả hai chiều. Khi đã có con trỏ tới vị trí
+cần xử lý, việc cập nhật các liên kết để chèn hoặc xóa một nút có chi
+phí O(1).
+
+Tuy nhiên, nếu đầu vào là chỉ số dòng, chương trình phải tìm nút tương
+ứng. Trong mã nguồn của nhóm, getNodeAt chọn duyệt từ head hoặc tail tùy
+vị trí. Cách này giảm số nút cần duyệt nhưng độ phức tạp trường hợp xấu
+nhất vẫn là O(n).
+
+Ngoài chi phí liên kết, thao tác với nội dung dòng còn có chi phí sao
+chép hoặc dịch chuyển ký tự trong chuỗi. Vì vậy, không thể kết luận mọi
+thao tác chèn hoặc xóa văn bản đều có độ phức tạp O(1).
+
+\section{2.2. Ngăn xếp}\label{ngux103n-xux1ebfp}
+
+Ngăn xếp (Stack) hoạt động theo nguyên tắc LIFO: phần tử được đưa vào
+sau cùng sẽ được lấy ra trước.
+
+Các thao tác cơ bản:
+
+\begin{itemize}
+\item
+  Push: đưa phần tử lên đỉnh.
+\item
+  Pop: lấy phần tử ở đỉnh ra.
+\item
+  Top: xem phần tử ở đỉnh.
+\item
+  IsEmpty: kiểm tra ngăn xếp rỗng.
+\end{itemize}
+
+Với cách cài đặt bằng danh sách liên kết và quản lý con trỏ đỉnh, Push
+và Pop có thể thực hiện trong O(1), không tính chi phí sao chép dữ liệu
+của phần tử.
+
+\section{2.3. Nguyên lý Undo/Redo}\label{nguyuxean-luxfd-undoredo}
+
+Một cách tổ chức lịch sử là sử dụng hai ngăn xếp: UndoStack và
+RedoStack.
+
+Khi người dùng thực hiện thao tác mới:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Lưu thông tin cần thiết để hoàn tác thao tác.
+\item
+  Đưa bản ghi vào UndoStack.
+\item
+  Xóa lịch sử Redo cũ.
+\end{enumerate}
+
+Khi thực hiện Undo:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Kiểm tra UndoStack có rỗng không.
+\item
+  Lấy thao tác gần nhất.
+\item
+  Thực hiện thao tác nghịch đảo.
+\item
+  Chuyển thông tin thao tác sang RedoStack.
+\end{enumerate}
+
+Khi thực hiện Redo:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Kiểm tra RedoStack có rỗng không.
+\item
+  Lấy thao tác gần nhất đã hoàn tác.
+\item
+  Thực hiện lại thao tác.
+\item
+  Chuyển thông tin sang UndoStack.
+\end{enumerate}
+
+Ví dụ, người dùng dán abc vào tài liệu trống bằng một thao tác. Undo đưa
+tài liệu về trạng thái trống; Redo đưa nội dung abc trở lại.
+
+Thông tin trong bản ghi hành động phải đủ để phục hồi văn bản, chẳng hạn
+loại hành động, vị trí và nội dung đã chèn hoặc xóa.
+
+Cấu trúc Action và cách điều phối được trình bày tại mục 3.5 và 4.11.
+
+\section{2.4. Giới hạn lịch sử hoàn
+tác}\label{giux1edbi-hux1ea1n-lux1ecbch-sux1eed-houxe0n-tuxe1c}
+
+Giới hạn k bước nhằm kiểm soát số hành động được giữ lại. Khi thêm hành
+động mới làm số bản ghi vượt quá k, bản ghi cũ nhất cần được loại bỏ.
+
+Một phương án là dùng danh sách liên kết kép để quản lý hai đầu: một đầu
+phục vụ thao tác mới nhất, đầu còn lại phục vụ loại bỏ thao tác cũ nhất.
+
+Giới hạn số bản ghi không đồng nghĩa với giới hạn chính xác số byte bộ
+nhớ, vì mỗi bản ghi có thể chứa lượng văn bản khác nhau.
+
+\section{2.5. Kiểm tra ngoặc bằng ngăn
+xếp}\label{kiux1ec3m-tra-ngoux1eb7c-bux1eb1ng-ngux103n-xux1ebfp}
+
+Thuật toán cơ bản duyệt lần lượt các ký tự:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Gặp ngoặc mở thì đưa vào Stack.
+\item
+  Gặp ngoặc đóng thì kiểm tra Stack.
+\item
+  Nếu Stack rỗng hoặc đỉnh không cùng loại, kết luận sai.
+\item
+  Nếu cùng loại, lấy ngoặc mở khỏi Stack.
+\item
+  Kết thúc duyệt, chỉ chấp nhận nếu Stack rỗng.
+\end{enumerate}
+
+Ví dụ:
+
+\begin{itemize}
+\item
+  \texttt{([]\{\})} là cân bằng.
+\item
+  \texttt{([)]} không cân bằng vì sai thứ tự đóng ngoặc.
+\item
+  \texttt{(()} không cân bằng vì thiếu ngoặc đóng.
+\end{itemize}
+
+Với N ký tự, thuật toán cơ bản có thời gian O(N) và bộ nhớ phụ O(N)
+trong trường hợp xấu nhất.
+
+Khi áp dụng cho mã nguồn, cần xác định rõ cách xử lý ngoặc trong chuỗi
+ký tự và chú thích. Không mặc nhiên coi thuật toán cơ bản là bộ phân
+tích cú pháp hoàn chỉnh.
+
+\section{2.6. Đo thời gian bằng
+std::chrono}\label{ux111o-thux1eddi-gian-bux1eb1ng-stdchrono}
+
+std::chrono cung cấp các công cụ đo khoảng thời gian. Có thể dùng
+steady\_clock để lấy thời điểm trước và sau một lời gọi hàm, sau đó tính
+hiệu hai thời điểm.
+
+Để phép đo có ý nghĩa:
+
+\begin{itemize}
+\item
+  Ghi rõ dữ liệu, môi trường và cờ biên dịch.
+\item
+  Chạy nhiều lần và giữ lại kết quả từng lần.
+\item
+  Chuẩn bị dữ liệu ngoài khoảng đo nếu không đo bước đó.
+\item
+  Kiểm tra kết quả để bảo đảm hàm thực hiện đúng.
+\item
+  Khôi phục dữ liệu đầu vào giữa các lần đo có thay đổi dữ liệu.
+\item
+  Phân biệt thời gian thuật toán với thời gian giao diện.
+\item
+  Ghi nhận ảnh hưởng của bộ nhớ đệm đối với đọc tệp.
+\end{itemize}
+
+Không suy ra độ phức tạp chỉ từ một lần chạy. Cần kết hợp phân tích mã
+nguồn với xu hướng số liệu thực nghiệm.
+
+\chapter{CHƯƠNG 3. PHÂN TÍCH VÀ THIẾT
+KẾ}\label{chux1b0ux1a1ng-3.-phuxe2n-tuxedch-vuxe0-thiux1ebft-kux1ebf}
+
+\section{3.1. Phân tích yêu cầu chức
+năng}\label{phuxe2n-tuxedch-yuxeau-cux1ea7u-chux1ee9c-nux103ng}
+
+Theo kế hoạch của nhóm, CodeNote hướng đến các chức năng sau:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Nhóm chức năng & Yêu cầu \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Quản lý tệp & Mở nội dung từ tệp và lưu nội dung ra tệp \\
+Chỉnh sửa & Chèn, xóa ký tự; thêm, xóa, tách và gộp dòng \\
+Tìm kiếm & Tìm lần xuất hiện đầu tiên, tiếp theo và tất cả vị trí \\
+Thay thế & Thay nội dung tại vị trí cụ thể hoặc thay thế tất cả \\
+Lịch sử & Hoàn tác, làm lại và giới hạn số thao tác được lưu \\
+Kiểm tra ngoặc & Phát hiện ngoặc thiếu, thừa hoặc đóng sai thứ tự \\
+Thống kê & Thống kê số dòng, số từ và số ký tự \\
+Trực quan hóa & Minh họa cấu trúc danh sách và lịch sử thao tác \\
+\end{longtable}
+
+Bảng trên mô tả yêu cầu thiết kế. Kết quả hoàn thành của từng chức năng
+phải được xác nhận bằng quá trình tích hợp và kiểm thử.
+
+\section{3.2. Kiến trúc chương
+trình}\label{kiux1ebfn-truxfac-chux1b0ux1a1ng-truxecnh}
+
+Chương trình được định hướng tách thành tầng giao diện và tầng lõi.
+
+\subsection{3.2.1. Tầng giao diện}\label{tux1ea7ng-giao-diux1ec7n}
+
+Giao diện sử dụng Windows Forms C++/CLI, có nhiệm vụ:
+
+\begin{itemize}
+\item
+  Hiển thị và tiếp nhận nội dung người dùng nhập.
+\item
+  Nhận sự kiện từ menu, nút bấm và phím tắt.
+\item
+  Chuyển yêu cầu xử lý xuống tầng lõi.
+\item
+  Hiển thị kết quả và trạng thái thao tác.
+\item
+  Vẽ phần trực quan hóa theo dữ liệu của tầng lõi.
+\end{itemize}
+
+\subsection{3.2.2. Tầng lõi}\label{tux1ea7ng-luxf5i}
+
+Các lớp ActionStack, UndoRedoManager và SyntaxChecker của TV3 đã được
+đối chiếu trực tiếp; thuật toán được giải thích tại mục 4.11.
+UndoRedoManager trả Action cho tầng gọi áp dụng lên tài liệu,
+không trực tiếp chỉnh sửa DoublyLinkedList.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Kiến trúc dự kiến}]{KienTruc_DuKien.png}}
+\caption{Kiến trúc dự kiến}
+\end{figure}
+
+Việc tách tầng giúp kiểm thử các hàm quản lý văn bản độc lập với giao
+diện. Điều này cũng hỗ trợ đo thời gian xử lý mà không gộp thêm chi phí
+vẽ giao diện.
+
+\section{3.3. Thiết kế dữ liệu quản lý văn
+bản}\label{thiux1ebft-kux1ebf-dux1eef-liux1ec7u-quux1ea3n-luxfd-vux103n-bux1ea3n}
+
+\subsection{3.3.1. Cấu trúc Node}\label{cux1ea5u-truxfac-node}
+
+Mỗi Node đại diện cho một dòng văn bản:
+
+\begin{verbatim}
+struct Node {
+    std::string lineData;
+    Node* prev;
+    Node* next;
+};
+\end{verbatim}
+
+Trong đó:
+
+\begin{itemize}
+\item
+  lineData lưu nội dung của dòng.
+\item
+  prev trỏ đến dòng trước, hoặc nullptr nếu là dòng đầu.
+\item
+  next trỏ đến dòng sau, hoặc nullptr nếu là dòng cuối.
+\end{itemize}
+
+Ví dụ:
+
+\begin{verbatim}
+head                                    tail
+ ↓                                       ↓
+[Dòng 1] <-> [Dòng 2] <-> [Dòng 3] <-> [Dòng 4]
+\end{verbatim}
+
+\subsection{3.3.2. Lớp
+DoublyLinkedList}\label{lux1edbp-doublylinkedlist}
+
+Lớp quản lý ba thuộc tính chính:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Thuộc tính & Vai trò \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+head & Trỏ đến nút đầu danh sách \\
+tail & Trỏ đến nút cuối danh sách \\
+size & Lưu số dòng hiện tại \\
+\end{longtable}
+
+Các điều kiện cần duy trì:
+
+\begin{itemize}
+\item
+  Khi danh sách rỗng, head và tail bằng nullptr, size bằng 0.
+\item
+  Khi không rỗng, head-\textgreater prev và tail-\textgreater next bằng
+  nullptr.
+\item
+  Với hai nút liên tiếp, liên kết next và prev phải tương ứng.
+\item
+  Số nút khi duyệt phải bằng size.
+\end{itemize}
+
+Lớp có hàm hủy, hàm tạo sao chép và toán tử gán sao chép. Việc sao chép
+tạo các nút riêng để tránh hai danh sách cùng sở hữu một vùng nhớ.
+
+Đây là đặc điểm của thiết kế và mã cài đặt; việc xác nhận không rò rỉ bộ
+nhớ vẫn cần kiểm tra thực tế.
+
+\subsection{3.3.3. Vị trí trong văn
+bản}\label{vux1ecb-truxed-trong-vux103n-bux1ea3n}
+
+Cấu trúc TextPosition lưu:
+
+\begin{itemize}
+\item
+  line: chỉ số dòng.
+\item
+  col: chỉ số cột.
+\end{itemize}
+
+Chỉ số bắt đầu từ 0. Ví dụ, vị trí dòng đầu và cột đầu được biểu diễn
+bằng (0, 0).
+
+Các hàm thao tác trên std::string sử dụng chỉ số phần tử của chuỗi. Với
+dữ liệu UTF-8, chỉ số byte không nhất thiết trùng với số ký tự người
+dùng nhìn thấy. Vì vậy, việc ánh xạ vị trí giữa giao diện và tầng lõi
+cần được kiểm thử riêng với văn bản tiếng Việt.
+
+\subsection{3.3.4. Kết quả tìm
+kiếm}\label{kux1ebft-quux1ea3-tuxecm-kiux1ebfm}
+
+Mỗi SearchResult lưu:
+
+\begin{itemize}
+\item
+  line: dòng chứa kết quả.
+\item
+  col: vị trí bắt đầu kết quả.
+\item
+  length: độ dài đoạn khớp.
+\item
+  next: kết quả tiếp theo.
+\end{itemize}
+
+Hàm findAll trả về danh sách liên kết đơn các kết quả. Sau khi sử dụng,
+bên gọi cần giải phóng danh sách bằng freeSearchResults để tránh giữ lại
+bộ nhớ đã cấp phát.
+
+\section{3.4. Thiết kế các nhóm thao
+tác}\label{thiux1ebft-kux1ebf-cuxe1c-nhuxf3m-thao-tuxe1c}
+
+Các hàm được khai báo trong mã nguồn DoublyLinkedList gồm:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Nhóm thao tác & Hàm tiêu biểu \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Truy xuất & getSize, getNodeAt, getLine, setLine \\
+Quản lý dòng & appendLine, prependLine, insertLine, deleteLine \\
+Tách và gộp & splitLine, mergeLines \\
+Chỉnh sửa ký tự & insertChar, deleteChar, backspaceChar \\
+Chỉnh sửa đoạn & insertTextAt, deleteRange \\
+Sao chép, cắt, dán & copyRange, cutRange, pasteText \\
+Tìm kiếm & customStringFind, findFirst, findNext, findAll \\
+Thay thế & replaceAt, replaceAll \\
+Thống kê & getStatistics, getWordCount, getLineCount, getCharCount \\
+Đọc và ghi & loadFromFile, saveToFile, loadFromText, getAllText \\
+Trực quan hóa & getNodeVisualInfo \\
+\end{longtable}
+
+Việc có hàm trong tầng lõi chưa đồng nghĩa nút hoặc menu tương ứng trên
+giao diện đã kết nối và hoạt động đúng.
+
+\section{3.5. Thiết kế lịch sử thao
+tác}\label{tv4-22-3-5-thiux1ebft-kux1ebf-lux1ecbch-sux1eed-thao-tuxe1c}
+
+Mã TV3 của Dương Đình Phúc sử dụng ActionStack và UndoRedoManager. Mỗi
+Action lưu type, startPos, endPos, content, previousContent,
+cursorBefore và cursorAfter. Tọa độ dòng/cột của tầng lõi bắt đầu từ 0.
+Nội dung cũ được giữ lại để khôi phục thao tác xóa hoặc thay thế.
+
+ActionStack dùng danh sách liên kết kép: topNode giữ thao tác mới nhất,
+bottomNode giữ thao tác cũ nhất. UndoRedoManager quản lý hai
+ActionStack, không trực tiếp giữ hoặc chỉnh sửa DoublyLinkedList. Khi
+Undo/Redo, bộ điều phối trả về Action để tầng gọi áp dụng lên tài liệu.
+
+Khi mở tài liệu khác, onDocumentOpened xóa cả hai lịch sử. Trên giao
+diện, cờ \_isApplyingUndoRedo ngăn việc ghi thao tác phục hồi thành
+chỉnh sửa mới. Giới hạn k = 0 là không giới hạn; k \textgreater{} 0 giữ
+tối đa k bản ghi Undo.
+
+\section{3.6. Thiết kế kiểm
+thử}\label{thiux1ebft-kux1ebf-kiux1ec3m-thux1eed}
+
+Kiểm thử được chia thành hai nhóm:
+
+\subsection{Kiểm thử chức
+năng}\label{kiux1ec3m-thux1eed-chux1ee9c-nux103ng}
+
+Dùng các trường hợp nhỏ với kết quả mong đợi rõ ràng: chèn, xóa, xuống
+dòng, tìm kiếm, thay thế, Undo/Redo, giới hạn lịch sử và kiểm tra ngoặc.
+
+Danh sách ca kiểm thử được lưu tại:
+
+TV4/KiemThu/KeHoachKiemThu.md
+
+\subsection{Thực nghiệm hiệu
+năng}\label{thux1ef1c-nghiux1ec7m-hiux1ec7u-nux103ng}
+
+Dùng dữ liệu 10.000, 20.000 và 50.000 dòng để khảo sát thời gian của các
+hàm xử lý.
+
+Mỗi phép đo cần kiểm tra kết quả đầu ra, xác định phần công việc được
+tính thời gian và giữ điều kiện chạy nhất quán.
+
+Phần thực nghiệm chưa hoàn thành sẽ được ghi rõ ở Chương 5; không dùng
+kết quả mong đợi thay cho số liệu thực tế.
+
+\chapter{CHƯƠNG 4. CÀI ĐẶT VÀ PHÂN TÍCH THUẬT
+TOÁN}\label{chux1b0ux1a1ng-4.-cuxe0i-ux111ux1eb7t-vuxe0-phuxe2n-tuxedch-thuux1eadt-touxe1n}
+
+\section{4.1. Tổ chức mã
+nguồn}\label{tux1ed5-chux1ee9c-muxe3-nguux1ed3n}
+
+Phần quản lý văn bản được tổ chức trong hai tệp:
+
+\begin{itemize}
+\item
+  DoublyLinkedList.h: khai báo các cấu trúc và giao diện hàm.
+\item
+  DoublyLinkedList.cpp: cài đặt các thao tác xử lý.
+\end{itemize}
+
+Các cấu trúc được sử dụng gồm Node, TextPosition, SearchResult,
+TextStatistics và lớp DoublyLinkedList.
+
+Các thao tác được chia thành nhóm: quản lý bộ nhớ, quản lý dòng, chỉnh
+sửa văn bản, tìm kiếm, thay thế, thống kê, đọc/ghi tệp và hỗ trợ trực
+quan hóa.
+
+Quy ước phân tích:
+
+\begin{itemize}
+\item
+  n: số dòng.
+\item
+  N: tổng số byte nội dung.
+\item
+  L: độ dài một dòng.
+\item
+  m: độ dài từ khóa.
+\item
+  r: số kết quả tìm kiếm.
+\end{itemize}
+
+Các chỉ số chuỗi được tính theo std::string. Với UTF-8, số byte không
+nhất thiết bằng số ký tự hiển thị.
+
+\section{4.2. Khởi tạo, sao chép và giải phóng bộ
+nhớ}\label{khux1edfi-tux1ea1o-sao-chuxe9p-vuxe0-giux1ea3i-phuxf3ng-bux1ed9-nhux1edb}
+
+Hàm tạo khởi tạo danh sách rỗng: head và tail bằng nullptr, size bằng 0.
+
+Hàm clear duyệt lần lượt các nút. Trước khi xóa nút hiện tại, chương
+trình lưu địa chỉ nút tiếp theo để tiếp tục duyệt. Kết thúc, các con trỏ
+đầu/cuối và số lượng nút được đặt lại.
+
+Hàm hủy gọi clear để giải phóng các nút thuộc danh sách.
+
+Lớp có hàm tạo sao chép và toán tử gán sao chép. Các nút mới được tạo từ
+nội dung danh sách nguồn, thay vì chỉ sao chép con trỏ.
+
+Toán tử gán kiểm tra trường hợp tự gán trước khi xóa dữ liệu cũ. Sao
+chép sâu giúp hai đối tượng quản lý các nút riêng biệt.
+
+Việc có các hàm giải phóng chưa đủ để kết luận không rò rỉ bộ nhớ trong
+mọi tình huống; vẫn cần kiểm tra thực tế.
+
+\section{4.3. Truy xuất dòng bằng
+getNodeAt}\label{truy-xuux1ea5t-duxf2ng-bux1eb1ng-getnodeat}
+
+Hàm getNodeAt nhận chỉ số dòng bắt đầu từ 0.
+
+Nếu chỉ số không hợp lệ, hàm trả về nullptr. Nếu hợp lệ, chương trình
+chọn hướng duyệt:
+
+\begin{itemize}
+\item
+  Nửa đầu danh sách: duyệt từ head theo next.
+\item
+  Nửa sau danh sách: duyệt từ tail theo prev.
+\end{itemize}
+
+Truy xuất nút đầu hoặc cuối có chi phí O(1). Trường hợp xấu nhất gần
+giữa danh sách có chi phí O(n).
+
+Cách chọn đầu gần hơn giảm số bước duyệt nhưng không làm truy xuất theo
+chỉ số trở thành O(1).
+
+\section{4.4. Thêm và xóa dòng}\label{thuxeam-vuxe0-xuxf3a-duxf2ng}
+
+\subsection{4.4.1. Thêm đầu và
+cuối}\label{thuxeam-ux111ux1ea7u-vuxe0-cuux1ed1i}
+
+appendLine tạo nút mới, nối sau tail, cập nhật tail và tăng size.
+prependLine thực hiện tương tự ở đầu danh sách.
+
+Nếu danh sách rỗng, head và tail cùng trỏ đến nút mới.
+
+Phần cập nhật liên kết có chi phí O(1). Việc sao chép nội dung dòng mới
+có thêm chi phí O(L).
+
+\subsection{4.4.2. Chèn theo chỉ
+số}\label{chuxe8n-theo-chux1ec9-sux1ed1}
+
+insertLine chia thành ba trường hợp:
+
+\begin{itemize}
+\item
+  Chỉ số nhỏ hơn hoặc bằng 0: thêm đầu.
+\item
+  Chỉ số lớn hơn hoặc bằng size: thêm cuối.
+\item
+  Vị trí ở giữa: tìm nút rồi chèn trước nút đó.
+\end{itemize}
+
+Khi chèn giữa, chương trình cập nhật cả prev và next. Trường hợp xấu
+nhất có chi phí O(n + L), gồm tìm vị trí và sao chép nội dung.
+
+\subsection{4.4.3. Xóa dòng}\label{xuxf3a-duxf2ng}
+
+deleteLine tìm nút và phân biệt các trường hợp: nút duy nhất, nút đầu,
+nút cuối hoặc nút giữa.
+
+Sau khi nối lại các nút còn lại, chương trình giải phóng nút và giảm
+size. Chỉ số không hợp lệ không làm thay đổi danh sách.
+
+Chi phí tìm vị trí là O(n) trong trường hợp xấu nhất. Phần cập nhật liên
+kết khi đã có nút là O(1).
+
+\section{4.5. Tách dòng và gộp
+dòng}\label{tuxe1ch-duxf2ng-vuxe0-gux1ed9p-duxf2ng}
+
+\subsection{4.5.1. Tách bằng
+splitLine}\label{tuxe1ch-bux1eb1ng-splitline}
+
+Hàm tìm dòng, điều chỉnh vị trí cột về phạm vi hợp lệ và chia chuỗi
+thành hai phần.
+
+Phần trước vị trí tách được giữ lại trong nút hiện tại. Phần sau được
+đưa vào nút mới nối ngay phía sau. Nếu cần, tail được cập nhật; size
+tăng một.
+
+Ví dụ, tách abcdef tại cột 3 tạo hai dòng abc và def.
+
+Tổng chi phí trường hợp xấu nhất là O(n + L). Chỉ riêng việc nối nút mới
+có chi phí O(1).
+
+\subsection{4.5.2. Gộp bằng
+mergeLines}\label{gux1ed9p-bux1eb1ng-mergelines}
+
+Hàm nối nội dung dòng được chỉ định vào cuối dòng trước. Sau đó loại nút
+của dòng hiện tại, cập nhật các liên kết, giải phóng nút và giảm size.
+
+Dòng đầu và chỉ số ngoài phạm vi không được gộp.
+
+Với hai dòng có độ dài L1 và L2, cận trên thông thường là O(n + L1 +
+L2), gồm tìm vị trí và xử lý chuỗi.
+
+\section{4.6. Chỉnh sửa ký tự và đoạn văn
+bản}\label{chux1ec9nh-sux1eeda-kuxfd-tux1ef1-vuxe0-ux111oux1ea1n-vux103n-bux1ea3n}
+
+insertChar tìm dòng bằng getNodeAt rồi chèn ký tự bằng
+std::string::insert. Nếu danh sách rỗng, hàm tạo dòng mới chứa ký tự đó.
+
+Khi chèn trong chuỗi, các ký tự phía sau có thể phải dịch chuyển. Chi
+phí trường hợp xấu nhất là O(n + L).
+
+Các hàm deleteChar và backspaceChar hỗ trợ xóa ký tự. Khi kiểm thử, cần
+phân biệt xóa trong dòng với thao tác ở cuối dòng hoặc đầu dòng có thể
+dẫn tới gộp dòng.
+
+Các hàm insertTextAt và deleteRange xử lý đoạn văn bản. copyRange,
+cutRange và pasteText cung cấp thao tác sao chép, cắt và dán ở tầng lõi.
+
+Việc giao diện có gọi đúng các hàm này hay không phải được kiểm tra
+riêng khi tích hợp.
+
+\section{4.7. Thuật toán tìm
+kiếm}\label{thuux1eadt-touxe1n-tuxecm-kiux1ebfm}
+
+\subsection{4.7.1. customStringFind}\label{customstringfind}
+
+Hàm dùng phương pháp so khớp trực tiếp:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Xét từng vị trí bắt đầu có thể của từ khóa.
+\item
+  So sánh lần lượt các phần tử.
+\item
+  Nếu khác nhau, chuyển sang vị trí bắt đầu tiếp theo.
+\item
+  Trả về vị trí đầu tiên khớp hoàn toàn.
+\item
+  Trả về -1 nếu không tìm thấy.
+\end{enumerate}
+
+Với dòng dài L và từ khóa dài m, cận trên trường hợp xấu nhất là O(L ×
+m).
+
+Chế độ không phân biệt hoa/thường sử dụng std::tolower trên các byte.
+Đây không phải cơ chế chuyển đổi hoa/thường Unicode đầy đủ.
+
+\subsection{4.7.2. findFirst}\label{findfirst}
+
+Hàm duyệt các dòng từ head, gọi customStringFind trên mỗi dòng và dừng
+khi có kết quả.
+
+Nếu tìm thấy, hàm trả về true và ghi lại dòng, cột. Nếu không tìm thấy,
+hàm trả về false. Từ khóa rỗng bị từ chối.
+
+Cận trên cho toàn văn bản là O(n + N × m). Thời gian thực tế phụ thuộc
+vị trí kết quả đầu tiên.
+
+\subsection{4.7.3. findAll}\label{findall}
+
+Hàm tìm trên từng dòng và cấp phát một SearchResult cho mỗi lần xuất
+hiện.
+
+Sau khi khớp, vị trí tìm tiếp tăng bằng độ dài từ khóa. Vì vậy, kết quả
+không chồng lấn.
+
+Ví dụ, tìm aa trong aaa chỉ trả về một kết quả tại cột 0.
+
+Bộ nhớ phụ cho r kết quả là O(r). Bên gọi cần giải phóng danh sách bằng
+freeSearchResults.
+
+\section{4.8. Thuật toán thay
+thế}\label{thuux1eadt-touxe1n-thay-thux1ebf}
+
+replaceAt thay một đoạn tại vị trí cụ thể. replaceAll duyệt từng dòng,
+tìm các đoạn khớp rồi thay bằng nội dung mới.
+
+Sau mỗi lần thay, vị trí tìm tiếp được đặt sau đoạn vừa chèn. Hàm trả về
+tổng số lần thay thế.
+
+Chi phí phụ thuộc:
+
+\begin{itemize}
+\item
+  Độ dài và nội dung từ khóa.
+\item
+  Số lần xuất hiện.
+\item
+  Độ dài chuỗi thay thế.
+\item
+  Số ký tự cần dịch chuyển.
+\end{itemize}
+
+Không mặc định mọi trường hợp replaceAll đều có thời gian O(N).
+
+Trong thực nghiệm, mỗi lượt thay thế sử dụng bản sao của dữ liệu gốc để
+các lượt có đầu vào tương đương.
+
+\section{4.9. Đọc, ghi và trao đổi văn
+bản}\label{ux111ux1ecdc-ghi-vuxe0-trao-ux111ux1ed5i-vux103n-bux1ea3n}
+
+loadFromFile mở tệp bằng std::ifstream. Nếu không mở được, hàm trả về
+false.
+
+Sau khi mở, hàm xóa danh sách cũ, đọc từng dòng bằng std::getline và
+thêm dòng bằng appendLine. Ký tự carriage return ở cuối dòng được loại
+bỏ nếu có. Tệp không có dòng nào được biểu diễn bằng một dòng rỗng.
+
+saveToFile duyệt danh sách và ghi nội dung từng dòng, chèn ký tự xuống
+dòng giữa các dòng.
+
+Phiên bản được xem xét kiểm tra khả năng mở tệp, nhưng chưa kiểm tra đầy
+đủ trạng thái luồng sau đọc/ghi. Đây là điểm cần bổ sung khi xử lý lỗi
+I/O.
+
+getAllText nối các dòng bằng CRLF để cung cấp nội dung cho giao diện.
+loadFromText xây dựng lại danh sách từ chuỗi được truyền vào.
+
+Nếu giao diện xây dựng lại toàn bộ danh sách sau mỗi thay đổi nhỏ, cần
+đánh giá chi phí trên văn bản lớn.
+
+\section{4.10. Thống kê và hỗ trợ trực quan
+hóa}\label{thux1ed1ng-kuxea-vuxe0-hux1ed7-trux1ee3-trux1ef1c-quan-huxf3a}
+
+TextStatistics lưu số dòng, số từ, số ký tự và số ký tự không tính
+khoảng trắng.
+
+Các hàm thống kê cung cấp thông tin cho giao diện. Cách đếm cần được
+kiểm thử với dòng trống, nhiều khoảng trắng và nội dung tiếng Việt.
+
+getNodeVisualInfo cung cấp nội dung cùng địa chỉ nút hiện tại, nút trước
+và nút sau để hỗ trợ vẽ cấu trúc liên kết.
+
+Địa chỉ chỉ có ý nghĩa trong lần chạy hiện tại, không dùng làm giá trị
+cố định giữa các máy.
+
+\section{4.11. Cài đặt lịch sử và kiểm tra ngoặc của
+TV3}\label{tv4-22-4-11-cuxe0i-ux111ux1eb7t-lux1ecbch-sux1eed-vuxe0-kiux1ec3m-tra-ngoux1eb7c-cux1ee7a-tv3}
+
+Phần này được đối chiếu với ActionStack, UndoRedoManager và
+SyntaxChecker của Dương Đình Phúc trong bản mã
+c7d3f205d9d67b14c676e14af8e119794da7236d.
+
+\subsection{4.11.1. ActionStack và giới hạn k
+bước}\label{tv4-22-4-11-actionstack-vuxe0-giux1edbi-hux1ea1n-k-bux1b0ux1edbc}
+
+ActionNode lưu một Action cùng prev và next. push nối nút mới tại đỉnh;
+pop lấy nút mới nhất; popBottom loại bỏ nút cũ nhất. Vì có con trỏ hai
+đầu, cập nhật liên kết cho mỗi thao tác này là O(1), chưa tính sao chép
+chuỗi trong Action. Khi push vượt k, nút ở đáy bị loại bỏ.
+setMaxCapacity giảm giới hạn bằng cách loại các bản ghi cũ dư thừa; giá
+trị âm bị từ chối, giá trị 0 chuyển sang không giới hạn. Hàm hủy, tạo
+sao chép và gán sao chép quản lý các nút riêng để các Stack không cùng
+sở hữu một chuỗi nút.
+
+Ví dụ k = 3: thực hiện riêng lẻ a, b, c, d thì lịch sử còn b, c, d. Ba
+lần Undo đưa tài liệu từ abcd về a; lần Undo thứ tư bị từ chối.
+
+\subsection{4.11.2. Điều phối
+Undo/Redo}\label{tv4-22-4-11-ux111iux1ec1u-phux1ed1i-undoredo}
+
+recordAction kiểm tra tính hợp lệ, đưa Action vào undoStack và xóa
+redoStack. Trích đoạn từ UndoRedoManager.cpp:
+
+\begin{samepage}
+\begin{verbatim}
+bool UndoRedoManager::recordAction(const Action& action) {
+    if (!isValidAction(action)) return false;
+    undoStack.push(action);
+    redoStack.clear();
+    return true;
+}
+\end{verbatim}
+\end{samepage}
+
+Undo lấy bản gốc từ undoStack, chuyển bản gốc sang redoStack và trả về
+hành động nghịch đảo. Redo chuyển bản gốc trở lại undoStack rồi trả nó
+cho tầng gọi thực thi. createInverseAction đổi chèn thành xóa và ngược
+lại, đổi tách thành gộp dòng; thao tác thay thế hoán đổi content với
+previousContent. cursorBefore và cursorAfter cũng được hoán đổi.
+
+Ví dụ dán abc: Undo trả DELETE\_TEXT và tầng gọi xóa abc; Redo trả
+INSERT\_TEXT và tầng gọi chèn lại abc. Nếu sau Undo người dùng dán xyz,
+recordAction xóa nhánh Redo cũ. Bộ kiểm thử C12 áp dụng Action trả về
+lên DoublyLinkedList rồi so sánh nội dung, không chỉ kiểm tra số bản
+ghi.
+
+\subsection{4.11.3. Kiểm tra ngoặc bằng
+BracketStack}\label{tv4-22-4-11-kiux1ec3m-tra-ngoux1eb7c-bux1eb1ng-bracketstack}
+
+SyntaxChecker dùng BracketStack liên kết đơn, tách biệt với ActionStack.
+Mỗi BracketItem chứa ký tự ngoặc mở, dòng và cột. Ngoặc mở được push;
+ngoặc đóng khớp đỉnh thì pop. Có ba loại lỗi: dư ngoặc đóng
+(UNMATCHED\_CLOSING), sai cặp (MISMATCHED\_PAIR) và thiếu ngoặc đóng
+(UNCLOSED\_OPENING). Ví dụ \texttt{({[}{]}\{\})} cân bằng,
+\texttt{({[}){]}} sai thứ tự, \texttt{(()} thiếu \texttt{)}.
+
+checkText kiểm tra chuỗi; checkDocument duyệt trực tiếp Node của
+DoublyLinkedList. Khi ignoreStringsAndComments = true, bộ quét bỏ qua
+chuỗi, hằng ký tự và chú thích //, /* \ldots{} */. BracketCheckResult
+chứa trạng thái, loại lỗi, tọa độ, ký tự gặp/kỳ vọng và số ngoặc từng
+loại. Thông báo hiển thị chuyển tọa độ từ 0-based sang 1-based. Nếu kết
+thúc còn ngoặc mở và trước đó chưa ghi lỗi, hàm báo ngoặc còn trên đỉnh
+Stack.
+
+Với N byte và độ sâu ngoặc d, thời gian quét là O(N), bộ nhớ Stack O(d).
+Cột được tính theo byte std::string, chưa phải vị trí ký tự Unicode. Bộ
+quét không thay thế bộ phân tích cú pháp C++ đầy đủ; raw string và nối
+dòng tiền xử lý chưa thuộc phạm vi kiểm thử hiện tại.
+
+\section{4.12. Giao diện và các điều khiển Windows Forms}
+
+\subsection{Giao diện chính}
+
+Giao diện CodeNote được xây dựng bằng Windows Forms C++/CLI.
+Vùng soạn thảo ở giữa sử dụng RichTextBox; bên trái là khu vực
+thống kê và kiểm tra ngoặc; bên phải là tìm kiếm, thay thế và
+giới hạn lịch sử Undo/Redo. Phía trên bố trí thanh công cụ,
+phía dưới hiển thị kết quả, thông báo, cấu trúc danh sách
+liên kết và trạng thái con trỏ.
+
+\begin{figure}[!htbp]
+\centering
+\IfFileExists{giaodien_codenote.png}{
+  \includegraphics[
+    width=\linewidth,
+    height=0.35\textheight,
+    keepaspectratio
+  ]{giaodien_codenote.png}
+}{
+  \IfFileExists{giaodien_codenote.jpg}{
+    \includegraphics[
+      width=\linewidth,
+      height=0.35\textheight,
+      keepaspectratio
+    ]{giaodien_codenote.jpg}
+  }{
+    \fbox{
+      \parbox[c][0.35\textheight][c]{0.94\linewidth}{
+        \centering
+        Chưa có ảnh giao diện.\\
+        Tải ảnh giaodien\_codenote.png hoặc
+        giaodien\_codenote.jpg vào Overleaf.
+      }
+    }
+  }
+}
+\caption{Giao diện chính của ứng dụng CodeNote do nhóm cung cấp.}
+\label{fig:giaodien-codenote}
+\end{figure}
+
+\subsection{Các điều khiển được sử dụng}
+
+Bảng sau đối chiếu các điều khiển chính với tệp
+\texttt{CodeNote\_N3.h} trên nhánh \texttt{main},
+commit \texttt{054f5ac}. Bảng mô tả vai trò thiết kế;
+kết quả kiểm thử được trình bày ở Chương 5.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+
+\begin{longtable}{
+  @{}
+  >{\raggedright\arraybackslash}p{5.7cm}
+  >{\raggedright\arraybackslash}p{3.0cm}
+  >{\raggedright\arraybackslash}p{7.6cm}
+  @{}
+}
+\caption{Các điều khiển Windows Forms trong giao diện CodeNote.}
+\label{tab:dieukhien-codenote}\\
+
+\toprule
+\textbf{Tên trong chương trình} &
+\textbf{Loại điều khiển} &
+\textbf{Vai trò trên giao diện}\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Tên trong chương trình} &
+\textbf{Loại điều khiển} &
+\textbf{Vai trò trên giao diện}\\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\small Bảng tiếp tục ở trang sau.}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\texttt{menuStrip1} &
+MenuStrip &
+Chứa các menu Tệp, Chỉnh sửa, Công cụ và Trợ giúp.\\
+
+Các mục con của \texttt{menuStrip1} &
+ToolStrip\allowbreak{}MenuItem &
+Biểu diễn từng mục lệnh trong thanh menu.\\
+
+\texttt{toolStrip1} &
+ToolStrip &
+Chứa các nút lệnh có biểu tượng.\\
+
+\texttt{tsb\_open}, \texttt{tsb\_luu\_save},
+\texttt{tsb\_thoat} &
+ToolStripButton &
+Các lệnh mở tệp, lưu tệp và thoát ứng dụng.\\
+
+\texttt{btn\_undo}, \texttt{btn\_redo} &
+ToolStripButton &
+Yêu cầu hoàn tác và làm lại thao tác.\\
+
+\texttt{tsb\_find}, \texttt{tsb\_thaythe},
+\texttt{tsb\_thongke}, \texttt{tsb\_check} &
+ToolStripButton &
+Gọi tìm kiếm, thay thế, thống kê và kiểm tra ngoặc.\\
+
+\texttt{richTextBox\_code} &
+RichTextBox &
+Nhập, chỉnh sửa và hiển thị mã nguồn.\\
+
+\texttt{lb\_Words}, \texttt{lb\_dong} &
+Label &
+Hiển thị số từ và số dòng của văn bản.\\
+
+\texttt{lb\_check\_ngoac} &
+Label &
+Hiển thị trạng thái ngoặc cân bằng hoặc có lỗi.\\
+
+\texttt{lb\_ngoac\_tron},
+\texttt{lb\_ngoac\_nhon},
+\texttt{lb\_ngoac\_vuong} &
+Label &
+Hiển thị thông tin dòng lỗi cho từng loại ngoặc
+(), \{\} và [].\\
+
+\texttt{txt\_tukhoa}, \texttt{txt\_thaythe} &
+TextBox &
+Nhập từ khóa tìm kiếm và nội dung thay thế.\\
+
+\texttt{rb\_tu\_thuong},
+\texttt{rb\_hoa\_thuong} &
+RadioButton &
+Chọn tìm kiếm không phân biệt hoặc có phân biệt
+hoa/thường.\\
+
+\texttt{checkbox\_findall} &
+CheckBox &
+Chọn chế độ tìm tất cả kết quả trong tệp.\\
+
+\texttt{btn\_timkiem}, \texttt{btn\_thaythe} &
+Button &
+Thực hiện tìm kiếm và thay thế từ khóa.\\
+
+\texttt{numericUpDown\_K\_step} &
+NumericUpDown &
+Nhập hoặc tăng, giảm giới hạn k bước lịch sử.\\
+
+\texttt{lb\_trangthai} &
+Label &
+Hiển thị trạng thái của lịch sử Undo/Redo.\\
+
+\texttt{lb\_check} &
+Label &
+Hiển thị kết quả hoặc thông báo của thao tác.\\
+
+\texttt{label6} &
+Label &
+Hiển thị trạng thái chung, ví dụ: Sẵn sàng.\\
+
+\texttt{label21}, \texttt{label22} &
+Label &
+Hiển thị dòng và cột hiện tại của con trỏ soạn thảo.\\
+
+\texttt{label31}, \texttt{label32} &
+Label &
+Hiển thị chế độ soạn thảo và giới hạn số bước Undo.\\
+
+\texttt{pictureBox1} &
+PictureBox &
+Vẽ trực quan các nút của danh sách liên kết.\\
+
+\texttt{groupBox1}--\texttt{groupBox5} &
+GroupBox &
+Nhóm các điều khiển theo chức năng.\\
+
+\texttt{panel6}--\texttt{panel9} &
+Panel &
+Bố trí và phân chia các vùng của giao diện.\\
+
+\end{longtable}
+\endgroup
+
+Trong hình chú thích của nhóm, các tên
+\texttt{lb\_kiem\_tra}, \texttt{lb\_dong\_n},
+\texttt{lb\_cot\_n}, \texttt{lb\_che\_do} và
+\texttt{lb\_limit\_undo} lần lượt tương ứng với
+\texttt{label6}, \texttt{label21}, \texttt{label22},
+\texttt{label31} và \texttt{label32}
+trong phiên bản mã đã đối chiếu.
+
+Các nút \texttt{btn\_undo} và \texttt{btn\_redo}
+có kiểu ToolStripButton vì nằm trên thanh công cụ.
+Mã mở/lưu tệp sử dụng thêm OpenFileDialog và
+SaveFileDialog để chọn đường dẫn đọc hoặc ghi tệp.
+
+\subsection{Khởi chạy và kết nối xử lý}
+
+Tệp \texttt{CodeNote\_N3.cpp} gọi
+\texttt{Application::Run} để mở Form.
+Các sự kiện Click, TextChanged và SelectionChanged
+được xử lý trong \texttt{CodeNote\_N3.h}.
+Ứng dụng giao diện chạy trên Windows;
+phần lõi C++ thuần được kiểm thử độc lập trên Mac.
+
+\chapter{CHƯƠNG 5. KIỂM THỬ VÀ THỰC
+NGHIỆM}\label{chux1b0ux1a1ng-5.-kiux1ec3m-thux1eed-vuxe0-thux1ef1c-nghiux1ec7m}
+
+\section{5.1. Mục tiêu kiểm
+thử}\label{mux1ee5c-tiuxeau-kiux1ec3m-thux1eed}
+
+Quá trình kiểm thử nhằm:
+
+\begin{itemize}
+\item
+  Xác định các thao tác chỉnh sửa có cho kết quả đúng không.
+\item
+  Kiểm tra tính đúng đắn của tìm kiếm và thay thế.
+\item
+  Kiểm tra Undo/Redo và giới hạn lịch sử khi được tích hợp.
+\item
+  Kiểm tra thuật toán ngoặc với trường hợp đúng và sai.
+\item
+  Đánh giá thời gian xử lý trên nhiều kích thước dữ liệu.
+\end{itemize}
+
+Kết quả mong đợi và kết quả chạy thực tế được ghi riêng. Các chức năng
+chưa chạy không được đánh dấu Đạt.
+
+\section{5.2. Chuẩn bị dữ
+liệu}\label{chuux1ea9n-bux1ecb-dux1eef-liux1ec7u}
+
+Dữ liệu được lưu trong TV4/DuLieuTest.
+
+\begin{longtable}[]{@{}lrl@{}}
+\toprule\noalign{}
+Tệp & Số dòng & Mục đích \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+mau\_30\_dong.cpp & 30 & Kiểm thử thủ công với dữ liệu nhỏ \\
+mau\_10000\_dong.cpp & 10.000 & Thực nghiệm dữ liệu lớn \\
+mau\_20000\_dong.cpp & 20.000 & Khảo sát khi tăng số dòng \\
+mau\_50000\_dong.cpp & 50.000 & Khảo sát kích thước lớn hơn \\
+\end{longtable}
+
+Ba tệp lớn được tạo bằng chương trình sinh\_du\_lieu.cpp.
+
+Dòng thứ i có nội dung dạng:
+
+void ham\_i() \{ int a{[}3{]} = \{1, 2, 3\}; \}
+
+Tên hàm thay đổi theo số thứ tự, còn cấu trúc dòng gần giống nhau. Mỗi
+dòng có đủ ba loại ngoặc và các ngoặc cân bằng.
+
+Lệnh wc -l đã được sử dụng để xác nhận ba tệp lớn lần lượt có 10.000,
+20.000 và 50.000 dòng, tổng cộng 80.000 dòng.
+
+Dữ liệu này thuận tiện để kiểm tra số kết quả: mỗi dòng có một lần xuất
+hiện của từ khóa int.
+
+Đây là dữ liệu tổng hợp, chưa đại diện đầy đủ cho mọi loại mã nguồn thực
+tế, đặc biệt là dòng rất dài, Unicode, chuỗi ký tự và chú thích phức
+tạp.
+
+\section{5.3. Kiểm thử chức
+năng}\label{tv4-22-5-3-kiux1ec3m-thux1eed-chux1ee9c-nux103ng}
+
+\subsection{5.3.1. Kế hoạch kiểm thử toàn ứng
+dụng}\label{tv4-22-5-3-kux1ebf-houx1ea1ch-kiux1ec3m-thux1eed-touxe0n-ux1ee9ng-dux1ee5ng}
+
+TV4/KiemThu/KeHoachKiemThu.md chứa các ca thủ công TC01--TC17 cho bản
+Windows đã tích hợp. Các ca C01--C14 dưới đây là kiểm thử C++ thuần,
+không tự động xác nhận các nút, phím tắt hoặc giao diện Windows đã đạt.
+
+\subsection{5.3.2. Kết quả kiểm thử tự động phần
+lõi}\label{tv4-22-5-3-kux1ebft-quux1ea3-kiux1ec3m-thux1eed-tux1ef1-ux111ux1ed9ng-phux1ea7n-luxf5i}
+
+KiemThuCore.cpp gọi DoublyLinkedList, ActionStack, UndoRedoManager và
+SyntaxChecker. TV4 giữ C01--C10, mở rộng kiểm tra C11--C14 và xuất CSV.
+Bản C01--C10 trước đó đã chạy trên Mac bằng clang++; bản mở rộng ngày
+22/11/2026 được chạy lại trên Linux x86\_64 bằng GCC 14.2.0, C++17, -O2
+-Wall -Wextra. 
+
+\begingroup
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}p{0.07\linewidth}p{0.76\linewidth}p{0.12\linewidth}@{}}
+\toprule
+Mã & Nội dung kiểm thử & Kết quả \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+C01 & Thêm, chèn, xóa dòng và liên kết hai chiều & PASS \\
+C02 & Tách dòng rồi gộp lại & PASS \\
+C03 & Chèn ký tự, Delete, Backspace & PASS \\
+C04 & Chèn và xóa đoạn nhiều dòng & PASS \\
+C05 & Sao chép, gán danh sách độc lập & PASS \\
+C06 & Tìm phân biệt/không phân biệt hoa thường ASCII & PASS \\
+C07 & Tìm các kết quả không chồng lấn & PASS \\
+C08 & Thay tất cả và từ khóa không xuất hiện & PASS \\
+C09 & Ranh giới dòng và xóa nút duy nhất & PASS \\
+C10 & Lưu/mở lại văn bản UTF-8 & PASS \\
+C11 & ActionStack: LIFO, lấy đáy, giảm k, sao chép, Stack rỗng & PASS \\
+C12 & Undo/Redo trên tài liệu, xóa Redo, mở tệp mới, k = 3 & PASS \\
+C13 & Ngoặc đúng/sai/thiếu/dư; chuỗi, chú thích và xuống dòng CRLF & PASS \\
+C14 & Duyệt 50.000 dòng qua checkDocument, đếm ngoặc, thêm dòng lỗi & PASS \\
+\end{longtable}
+\endgroup
+
+Tổng số: 14 ca; đạt: 14; không đạt: 0. Mỗi ca gồm một hoặc nhiều điều
+kiện so sánh đầu ra. C14 kiểm tra dòng lỗi thứ 50.001 sau khi thêm một
+dòng lỗi vào tài liệu 50.000 dòng.
+
+CSV, log và môi trường chạy được lưu trong TV4/KetQua:
+ket\_qua\_kiem\_thu\_core.csv, ket\_qua\_kiem\_thu\_core.log và
+moi\_truong\_kiem\_thu\_core.txt. Cách chạy lại từ thư mục gốc dự án:
+
+\begin{verbatim}
+bash TV4/KiemThu/chay_kiem_thu_core.sh
+\end{verbatim}
+
+\subsection{5.3.3. Phạm vi kết
+luận}\label{tv4-22-5-3-phux1ea1m-vi-kux1ebft-luux1eadn}
+
+C01--C14 xác nhận các đầu ra đã kiểm tra của bốn lớp lõi. Bộ này chưa
+chạy giao diện Windows, chưa phủ mọi trường hợp và chưa xác nhận các
+phím tắt, ánh xạ vị trí Unicode hoặc lỗi I/O trên mọi hệ thống. C10 chỉ
+kiểm tra giữ nội dung UTF-8 khi lưu/mở lại. Kết quả 14 ca là kiểm thử
+chức năng; 120 lượt đo tại mục 5.7 vẫn là dữ liệu hiệu năng
+DoublyLinkedList trên Mac và không phải phép đo Undo/Redo hay WinForms.
+
+\section{5.4. Các bước chuẩn bị đã xác
+nhận}\label{tv4-22-5-4-cuxe1c-bux1b0ux1edbc-chuux1ea9n-bux1ecb-ux111uxe3-xuxe1c-nhux1eadn}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Nội dung
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Bằng chứng
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Phạm vi kết luận
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Sinh và đếm dữ liệu & Chương trình sinh dữ liệu, wc -l & Có ba tệp
+10.000, 20.000, 50.000 dòng \\
+Biên dịch bốn lớp C++ thuần & Script chay\_kiem\_thu\_core.sh & Các
+mô-đun lõi biên dịch cùng nhau \\
+Kiểm thử lõi mở rộng & CSV, log C01--C14 & 14/14 ca đạt trong môi trường
+đã ghi \\
+Chạy giao diện Windows & Chưa có bộ kết quả đầy đủ & Chưa kết luận
+TC01--TC17 đã đạt \\
+Đo thời gian quản lý văn bản & 120 lượt đo và 12 giá trị trung bình &
+Giữ số liệu Mac ở mục 5.7--5.8 \\
+\end{longtable}
+
+\section{5.5. Thiết kế phép đo thời
+gian}\label{thiux1ebft-kux1ebf-phuxe9p-ux111o-thux1eddi-gian}
+
+Chương trình DoThoiGian.cpp được chuẩn bị để gọi trực tiếp các hàm của
+DoublyLinkedList.
+
+Bốn phép đo gồm:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Phép đo
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Công việc
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Kết quả cần kiểm tra
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+loadFromFile & Nạp tệp vào danh sách mới & Đúng số dòng và nội dung \\
+findFirst\_missing & Tìm từ khóa không tồn tại & Trả về không tìm
+thấy \\
+findAll\_int & Tìm tất cả int & Có đúng một kết quả trên mỗi dòng \\
+replaceAll\_int\_long & Thay int bằng long & Đúng số lần thay và nội
+dung sau thay \\
+\end{longtable}
+
+Phép đo sử dụng std::chrono::steady\_clock. Đơn vị kết quả là micro
+giây, ký hiệu µs.
+
+Với mỗi kích thước, thực hiện một lượt làm nóng, sau đó ghi nhận 10 lượt
+chạy.
+
+Kiểm tra kết quả và ghi CSV nằm ngoài khoảng đo. Việc sao chép dữ liệu
+trước replaceAll cũng nằm ngoài khoảng đo, giúp mỗi lần thay thế bắt đầu
+từ dữ liệu gốc.
+
+Phép đo findAll có tính thời gian tạo các nút kết quả, nhưng không tính
+thời gian giải phóng danh sách kết quả.
+
+Phép đo loadFromFile có thể chịu ảnh hưởng bộ nhớ đệm. Không gọi đây là
+phép đo tốc độ đọc đĩa thuần túy. 
+
+\section{5.6. Môi trường thực nghiệm}\label{tv4-22-moi-truong-thuc-nghiem}
+
+Môi trường Mac của 120 lượt đo và lần kiểm thử C01--C10 ban đầu được ghi nhận
+như sau. Lần chạy C01--C14 trên Linux được mô tả riêng tại mục 5.3:
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Thành phần & Thông tin \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Máy tính & MacBook Air \\
+Bộ xử lý & Apple M4 \\
+Bộ nhớ RAM & 16 GB \\
+Hệ điều hành & macOS 26.6.2 \\
+Kiến trúc & arm64 \\
+Trình biên dịch & Apple clang 21.0.0 \\
+Chuẩn ngôn ngữ & C++17 \\
+Cờ biên dịch & -O2 -Wall -Wextra \\
+Đồng hồ đo & std::chrono::steady\_clock \\
+Đơn vị thời gian & Micro giây (µs) \\
+Số lượt làm nóng & 1 lượt cho mỗi phép đo trên mỗi kích thước \\
+Số lượt ghi nhận & 10 lượt cho mỗi phép đo trên mỗi kích thước \\
+\end{longtable}
+
+Hai tệp DoublyLinkedList.h và DoublyLinkedList.cpp được tải từ phiên bản
+c5b3a48 của kho mã nhóm.
+
+Chương trình đo được biên dịch bằng:
+
+clang++ -std=c++17 -O2 -Wall -Wextra DoThoiGian.cpp DoublyLinkedList.cpp
+-o do\_thoi\_gian
+
+Bộ C01--C10 ban đầu được biên dịch bằng:
+
+clang++ -std=c++17 -O2 -Wall -Wextra KiemThuCore.cpp
+DoublyLinkedList.cpp -o kiem\_thu\_core
+
+Các phép đo gọi trực tiếp hàm của DoublyLinkedList, không chạy qua giao
+diện Windows Forms.
+
+Vì vậy, kết quả phản ánh phần lõi trong môi trường Mac được mô tả ở
+trên, không phải thời gian đáp ứng của toàn bộ ứng dụng trên Windows.
+
+\section{5.7. Kết quả thực
+nghiệm}\label{kux1ebft-quux1ea3-thux1ef1c-nghiux1ec7m}
+
+Hai tệp kết quả được lưu tại TV4/KetQua:
+
+\begin{itemize}
+\item
+  ket\_qua\_chi\_tiet.csv.
+\item
+  ket\_qua\_trung\_binh.csv.
+\end{itemize}
+
+Dữ liệu gồm 120 lượt đo: bốn phép đo, ba kích thước và 10 lần ghi nhận
+cho mỗi tổ hợp.
+
+Đã đối chiếu lại trung bình từ các lượt đo chi tiết. Các giá trị khớp
+với tệp tổng hợp sau khi làm tròn đến ba chữ số thập phân.
+
+\subsection{Bảng thời gian trung
+bình}\label{bux1ea3ng-thux1eddi-gian-trung-buxecnh}
+
+Đơn vị: micro giây (µs). Một mili giây bằng 1.000 µs.
+
+\begin{longtable}[]{@{}lrrr@{}}
+\toprule\noalign{}
+Phép đo & 10.000 dòng & 20.000 dòng & 50.000 dòng \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Nạp tệp --- loadFromFile & 591.712 & 797.412 & 1903.350 \\
+Tìm từ không tồn tại --- findFirst & 247.533 & 375.721 & 1020.213 \\
+Tìm tất cả int --- findAll & 555.654 & 827.029 & 1960.696 \\
+Thay int bằng long --- replaceAll & 631.258 & 849.704 & 2040.383 \\
+\end{longtable}
+
+Dấu chấm trong bảng là dấu thập phân, theo định dạng CSV. Ví dụ,
+1903.350 µs tương đương khoảng 1.903 ms.
+
+\begin{figure}
+\centering
+\pandocbounded{\includegraphics[keepaspectratio,alt={Thời gian trung bình và độ lệch chuẩn}]{BieuDo_ThoiGian.png}}
+\caption{Thời gian trung bình và độ lệch chuẩn}
+\end{figure}
+
+\section{5.8. Phân tích kết
+quả}\label{phuxe2n-tuxedch-kux1ebft-quux1ea3}
+
+\subsection{Xu hướng theo kích
+thước}\label{xu-hux1b0ux1edbng-theo-kuxedch-thux1b0ux1edbc}
+
+Trong cả bốn phép đo, thời gian trung bình tăng khi dữ liệu tăng từ
+10.000 lên 20.000 và 50.000 dòng.
+
+Khi số dòng tăng từ 20.000 lên 50.000, tức 2,5 lần, thời gian tăng lần
+lượt:
+
+\begin{itemize}
+\item
+  Nạp tệp: khoảng 2,39 lần.
+\item
+  Tìm từ không tồn tại: khoảng 2,72 lần.
+\item
+  Tìm tất cả int: khoảng 2,37 lần.
+\item
+  Thay int bằng long: khoảng 2,40 lần.
+\end{itemize}
+
+Với dữ liệu có độ dài dòng gần tương đương và từ khóa cố định, xu hướng
+này phù hợp với việc các hàm phải xử lý lượng nội dung lớn hơn.
+
+Kết quả trên không chứng minh mọi trường hợp đều có độ phức tạp tuyến
+tính. Độ dài từ khóa, nội dung dòng và số kết quả vẫn ảnh hưởng đến chi
+phí xử lý.
+
+\subsection{Nhận xét từng phép
+đo}\label{nhux1eadn-xuxe9t-tux1eebng-phuxe9p-ux111o}
+
+findFirst được đo với từ khóa không tồn tại nên cần duyệt qua toàn bộ
+văn bản để kết luận không tìm thấy. Đây không phải thời gian tìm từ xuất
+hiện ngay đầu tệp.
+
+findAll vừa so khớp vừa cấp phát các nút SearchResult. Trong dữ liệu sử
+dụng, mỗi dòng có một từ int nên số kết quả bằng số dòng.
+
+replaceAll thực hiện tìm kiếm và thay đổi chuỗi. Mỗi lượt bắt đầu từ bản
+sao dữ liệu gốc; thời gian tạo bản sao không nằm trong khoảng đo.
+
+loadFromFile gồm đọc nội dung và xây dựng danh sách. Kết quả có thể chịu
+ảnh hưởng bộ nhớ đệm của hệ điều hành, không được xem là tốc độ đọc đĩa
+thuần túy.
+
+\subsection{Mức dao động}\label{mux1ee9c-dao-ux111ux1ed9ng}
+
+Nhóm 10.000 dòng có dao động đáng kể giữa các lượt. Ví dụ, thời gian nạp
+tệp nằm trong khoảng 365.709 đến 1184.333 µs, trong khi trung bình là
+591.712 µs.
+
+Vì vậy, không kỳ vọng thời gian tăng chính xác theo tỷ lệ số dòng. Các
+lượt đo được giữ nguyên, không loại bỏ chỉ vì có giá trị cao hơn các
+lượt còn lại.
+
+\subsection{Phạm vi kết luận}\label{phux1ea1m-vi-kux1ebft-luux1eadn-1}
+
+Bộ số liệu đánh giá bốn thao tác của phần lõi DoublyLinkedList trên dữ
+liệu tổng hợp trong môi trường máy thực hiện.
+
+Kết quả không thay thế kiểm thử giao diện, Undo/Redo, kiểm tra ngoặc
+hoặc kiểm tra rò rỉ bộ nhớ.
+
+\chapter{CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT
+TRIỂN}\label{chux1b0ux1a1ng-6.-kux1ebft-luux1eadn-vuxe0-hux1b0ux1edbng-phuxe1t-triux1ec3n}
+
+\section{6.1. Kết quả hiện có}\label{tv4-22-6-1-kux1ebft-quux1ea3-hiux1ec7n-cuxf3}
+
+Dự án đã có mã quản lý văn bản bằng DoublyLinkedList, lịch sử bằng
+ActionStack và UndoRedoManager, cùng kiểm tra ngoặc bằng SyntaxChecker.
+Phần giải thích tại mục 4.11 đã được đối chiếu trực tiếp với mã TV3.
+
+TV4 đã chuẩn bị dữ liệu mẫu và ba bộ dữ liệu lớn, thu 120 lượt đo với 12
+giá trị trung bình trên Mac. Bộ kiểm thử C++ thuần mở rộng đạt 14/14 ca
+trong lần chạy Linux ngày 22/11/2026; kết quả và môi trường được lưu
+cùng mã kiểm thử. Các bằng chứng này chưa thay thế việc kiểm thử toàn bộ
+ứng dụng Windows đã tích hợp.
+
+\section{6.2. Nội dung còn cần hoàn
+thiện}\label{tv4-22-6-2-nux1ed9i-dung-cuxf2n-cux1ea7n-houxe0n-thiux1ec7n}
+
+\begin{itemize}
+\tightlist
+\item
+  Hoàn thiện kết nối nút Kiểm tra ngoặc với SyntaxChecker: trong bản
+  c7d3f205, tsb\_check\_Click vẫn chưa có xử lý.
+\item
+  Chạy TC01--TC17 trên Windows, gồm Undo/Redo, giới hạn k và kiểm tra
+  ngoặc.
+\item
+  Kiểm tra vị trí con trỏ và xử lý văn bản tiếng Việt qua giao diện.
+\item
+  Mở rộng kiểm thử lỗi đọc/ghi, trường hợp biên và mô hình cấp phát lỗi.
+\end{itemize}
+
+Không dùng nhãn thông báo đặt sẵn hoặc kết quả kiểm thử lõi để đánh dấu
+toàn bộ ca giao diện là đạt.
+
+\section{6.3. Hướng phát triển}\label{tv4-22-6-3-hux1b0ux1edbng-phuxe1t-triux1ec3n}
+
+\begin{itemize}
+\tightlist
+\item
+  Cải thiện ánh xạ chỉ số byte UTF-8 với vị trí ký tự trên giao diện.
+\item
+  Mở rộng bộ quét cho raw string và nối dòng tiền xử lý C++.
+\item
+  Tối ưu cập nhật và trực quan hóa khi tài liệu lớn.
+\item
+  Mở rộng kiểm thử lịch sử, con trỏ và dữ liệu mã nguồn thực tế.
+\end{itemize}
+
+\section{6.4. Kiến thức vận
+dụng}\label{kiux1ebfn-thux1ee9c-vux1eadn-dux1ee5ng}
+
+Đề tài giúp vận dụng danh sách liên kết kép, ngăn xếp, quản lý bộ nhớ
+động và phân tích độ phức tạp.
+
+Quá trình kiểm thử giúp phân biệt giữa việc có mã nguồn, biên dịch được
+và hoạt động đúng. Thực nghiệm hiệu năng cần có điều kiện chạy rõ ràng
+và dữ liệu đo có thể kiểm tra.
+
+\chapter{TÀI LIỆU VÀ NGUỒN ĐỐI
+CHIẾU}\label{tuxe0i-liux1ec7u-vuxe0-nguux1ed3n-ux111ux1ed1i-chiux1ebfu}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Kế hoạch dự án và bảng phân công nhóm do nhóm cung cấp.
+\item
+  Mã nguồn CodeNote\_N3.h và CodeNote\_N3.cpp.
+\item
+  Tài nguyên CodeNote\_N3.resx và cấu hình N3\_CTDLGT.vcxproj.
+\item
+  Mã nguồn DoublyLinkedList.h và DoublyLinkedList.cpp.
+\item
+  TV4/CongCu/sinh\_du\_lieu.cpp.
+\item
+  TV4/KiemThu/KeHoachKiemThu.md.
+\item
+  Mã TV3 của Dương Đình Phúc: ActionStack.h/.cpp,
+  UndoRedoManager.h/.cpp và SyntaxChecker.h/.cpp; phiên bản
+  \texttt{c7d3f205}. Kết quả kiểm thử mở rộng được lưu trong
+  TV4/KetQua cùng log và thông tin môi trường.
+\end{enumerate}
+
+Kho mã và các tệp kết quả của nhóm được lưu tại
+\url{https://github.com/dangnguyenphucthinhcn22tc36-cell/N3_CTDLGT}.
+Bộ kiểm thử mở rộng được cập nhật tại phiên bản \texttt{97e8e7b}.
+
+\chapter{PHỤ LỤC VÀ MINH
+CHỨNG}\label{phux1ee5-lux1ee5c-vuxe0-minh-chux1ee9ng}
+
+\section{A. Dữ liệu và chương
+trình}\label{a.-dux1eef-liux1ec7u-vuxe0-chux1b0ux1a1ng-truxecnh}
+
+\begin{itemize}
+\item
+  Dữ liệu mẫu và dữ liệu lớn: TV4/DuLieuTest.
+\item
+  Chương trình sinh dữ liệu: TV4/CongCu/sinh\_du\_lieu.cpp.
+\item
+  Chương trình đo thời gian: TV4/CongCu/DoThoiGian.cpp.
+\item
+  Kế hoạch kiểm thử: TV4/KiemThu/KeHoachKiemThu.md.
+\item
+  Mã kiểm thử lõi: TV4/KiemThu/TV4/KiemThu/KiemThuCore.cpp.
+\end{itemize}
+
+\section{B. Kết quả thực
+tế}\label{b.-kux1ebft-quux1ea3-thux1ef1c-tux1ebf}
+
+Các tệp được lưu tại TV4/KetQua:
+
+\begin{itemize}
+\item
+  ket\_qua\_chi\_tiet.csv: 120 lượt đo thời gian.
+\item
+  ket\_qua\_trung\_binh.csv: 12 giá trị trung bình.
+\item
+  ket\_qua\_kiem\_thu\_core.csv: kết quả 14 ca C01–C14.
+\end{itemize}
+
+Mã nguồn và CSV là tài liệu dùng để kiểm tra, chạy lại và đối chiếu các
+kết quả trình bày trong báo cáo.
+
+\section{C. Nội dung thuyết
+trình}\label{c.-nux1ed9i-dung-thuyux1ebft-truxecnh}
+
+Bản nháp nội dung 12 slide được lưu tại:
+
+TV4/TV4/Slide/Slide\_CodeNote.md
+
+Bản PPT thuyết trình do TV1 tổng hợp cần sử dụng kết quả 14 ca lõi
+và số liệu 120 lượt đo trong báo cáo cập nhật.
+
+\end{document}
