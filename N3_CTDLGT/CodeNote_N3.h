@@ -1545,22 +1545,90 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
         }
     }
 
-    private: System::Void tsb_find_Click(System::Object^ sender, System::EventArgs^ e) {
-        this->txt_tukhoa->Focus();
-        if (!String::IsNullOrEmpty(this->txt_tukhoa->Text)) {
-            btn_timkiem_Click(sender, e);
-        } else {
-            this->lb_check->Text = L"Nhập từ khóa bên phải rồi bấm Tìm kiếm";
+    private: System::Void ShowFindReplacePopup(bool focusReplace) {
+        Form^ dlg = gcnew Form();
+        dlg->Text = focusReplace ? L"Thay thế văn bản" : L"Tìm kiếm văn bản";
+        dlg->Size = System::Drawing::Size(420, 235);
+        dlg->StartPosition = FormStartPosition::CenterParent;
+        dlg->FormBorderStyle = System::Windows::Forms::FormBorderStyle::FixedDialog;
+        dlg->MaximizeBox = false;
+        dlg->MinimizeBox = false;
+
+        Label^ lblFind = gcnew Label();
+        lblFind->Text = L"Từ khóa:";
+        lblFind->Location = System::Drawing::Point(16, 18);
+        lblFind->Size = System::Drawing::Size(95, 22);
+        dlg->Controls->Add(lblFind);
+
+        TextBox^ tbFind = gcnew TextBox();
+        tbFind->Location = System::Drawing::Point(118, 15);
+        tbFind->Size = System::Drawing::Size(270, 24);
+        tbFind->Text = this->txt_tukhoa->Text;
+        dlg->Controls->Add(tbFind);
+
+        Label^ lblRep = gcnew Label();
+        lblRep->Text = L"Thay thế bằng:";
+        lblRep->Location = System::Drawing::Point(16, 52);
+        lblRep->Size = System::Drawing::Size(95, 22);
+        dlg->Controls->Add(lblRep);
+
+        TextBox^ tbRep = gcnew TextBox();
+        tbRep->Location = System::Drawing::Point(118, 49);
+        tbRep->Size = System::Drawing::Size(270, 24);
+        tbRep->Text = this->txt_thaythe->Text;
+        dlg->Controls->Add(tbRep);
+
+        CheckBox^ chkCase = gcnew CheckBox();
+        chkCase->Text = L"Phân biệt hoa / thường";
+        chkCase->Location = System::Drawing::Point(118, 84);
+        chkCase->Size = System::Drawing::Size(180, 22);
+        chkCase->Checked = this->rb_hoa_thuong->Checked;
+        dlg->Controls->Add(chkCase);
+
+        CheckBox^ chkAll = gcnew CheckBox();
+        chkAll->Text = L"Tìm cả tệp (tô vàng)";
+        chkAll->Location = System::Drawing::Point(118, 110);
+        chkAll->Size = System::Drawing::Size(180, 22);
+        chkAll->Checked = this->checkbox_findall->Checked;
+        dlg->Controls->Add(chkAll);
+
+        Button^ btnDoFind = gcnew Button();
+        btnDoFind->Text = L"Tìm kiếm";
+        btnDoFind->Location = System::Drawing::Point(118, 146);
+        btnDoFind->Size = System::Drawing::Size(125, 32);
+        btnDoFind->DialogResult = System::Windows::Forms::DialogResult::OK;
+        dlg->Controls->Add(btnDoFind);
+
+        Button^ btnDoRep = gcnew Button();
+        btnDoRep->Text = L"Thay thế tất cả";
+        btnDoRep->Location = System::Drawing::Point(255, 146);
+        btnDoRep->Size = System::Drawing::Size(133, 32);
+        btnDoRep->DialogResult = System::Windows::Forms::DialogResult::Yes;
+        dlg->Controls->Add(btnDoRep);
+
+        dlg->AcceptButton = focusReplace ? btnDoRep : btnDoFind;
+        if (focusReplace) tbRep->Select(); else tbFind->Select();
+
+        System::Windows::Forms::DialogResult dr = dlg->ShowDialog(this);
+        if (dr == System::Windows::Forms::DialogResult::OK || dr == System::Windows::Forms::DialogResult::Yes) {
+            this->txt_tukhoa->Text = tbFind->Text;
+            this->txt_thaythe->Text = tbRep->Text;
+            this->rb_hoa_thuong->Checked = chkCase->Checked;
+            this->checkbox_findall->Checked = chkAll->Checked;
+            if (dr == System::Windows::Forms::DialogResult::OK) {
+                btn_timkiem_Click(this, gcnew System::EventArgs());
+            } else {
+                btn_thaythe_Click(this, gcnew System::EventArgs());
+            }
         }
     }
 
+    private: System::Void tsb_find_Click(System::Object^ sender, System::EventArgs^ e) {
+        ShowFindReplacePopup(false);
+    }
+
     private: System::Void tsb_thaythe_Click(System::Object^ sender, System::EventArgs^ e) {
-        if (!String::IsNullOrEmpty(this->txt_tukhoa->Text)) {
-            btn_thaythe_Click(sender, e);
-        } else {
-            this->txt_tukhoa->Focus();
-            this->lb_check->Text = L"Nhập từ khóa cần thay thế ở bên phải";
-        }
+        ShowFindReplacePopup(true);
     }
 
     private: System::Void tsb_thongke_Click(System::Object^ sender, System::EventArgs^ e) {
