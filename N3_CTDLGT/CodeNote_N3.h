@@ -159,11 +159,12 @@ namespace N3CTDLGT {
 			this->richTextBox_code->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &CodeNote_N3::richTextBox_code_KeyDown);
 			this->lb_trangthai->Location = System::Drawing::Point(14, 102);
 
-			// Thanh số dòng bên trái richTextBox_code
+			// Thanh số dòng bên trái richTextBox_code (tính theo tọa độ đã scale DPI của richTextBox_code)
+			int gutterW = 44;
 			this->lineNumberGutter = (gcnew System::Windows::Forms::PictureBox());
 			this->lineNumberGutter->BackColor = System::Drawing::Color::FromArgb(37, 37, 38);
-			this->lineNumberGutter->Location = System::Drawing::Point(310, 96);
-			this->lineNumberGutter->Size = System::Drawing::Size(44, 765);
+			this->lineNumberGutter->Location = System::Drawing::Point(this->richTextBox_code->Left - gutterW, this->richTextBox_code->Top);
+			this->lineNumberGutter->Size = System::Drawing::Size(gutterW, this->richTextBox_code->Height);
 			this->lineNumberGutter->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(
 				System::Windows::Forms::AnchorStyles::Top |
 				System::Windows::Forms::AnchorStyles::Bottom |
