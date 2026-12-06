@@ -43,6 +43,7 @@ namespace N3CTDLGT {
 		bool _isApplyingUndoRedo;
 		System::Windows::Forms::Timer^ syntaxHighlightTimer;
 
+		System::Windows::Forms::PictureBox^ lineNumberGutter;
 		std::string ToStdString(System::String^ s) {
 			if (System::String::IsNullOrEmpty(s)) return "";
 			return msclr::interop::marshal_as<std::string>(s);
@@ -157,6 +158,22 @@ namespace N3CTDLGT {
 			this->richTextBox_code->SelectionChanged += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_SelectionChanged);
 			this->richTextBox_code->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &CodeNote_N3::richTextBox_code_KeyDown);
 			this->lb_trangthai->Location = System::Drawing::Point(14, 102);
+
+			// Thanh số dòng bên trái richTextBox_code
+			this->lineNumberGutter = (gcnew System::Windows::Forms::PictureBox());
+			this->lineNumberGutter->BackColor = System::Drawing::Color::FromArgb(37, 37, 38);
+			this->lineNumberGutter->Location = System::Drawing::Point(310, 96);
+			this->lineNumberGutter->Size = System::Drawing::Size(44, 765);
+			this->lineNumberGutter->Anchor = static_cast<System::Windows::Forms::AnchorStyles>(
+				System::Windows::Forms::AnchorStyles::Top |
+				System::Windows::Forms::AnchorStyles::Bottom |
+				System::Windows::Forms::AnchorStyles::Left);
+			this->lineNumberGutter->Paint += gcnew System::Windows::Forms::PaintEventHandler(this, &CodeNote_N3::lineNumberGutter_Paint);
+			this->Controls->Add(this->lineNumberGutter);
+			this->lineNumberGutter->BringToFront();
+			this->richTextBox_code->VScroll += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_ScrollOrResize);
+			this->richTextBox_code->TextChanged += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_ScrollOrResize);
+			this->richTextBox_code->Resize += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_ScrollOrResize);
 			this->lb_trangthai->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold));
 			UpdateUndoRedoUI();
 			UpdateSyntaxBracketUI();
@@ -693,9 +710,9 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             // 
             // richTextBox_code
             // 
-            this->richTextBox_code->Location = System::Drawing::Point(310, 96);
+            this->richTextBox_code->Location = System::Drawing::Point(354, 96);
             this->richTextBox_code->Name = L"richTextBox_code";
-            this->richTextBox_code->Size = System::Drawing::Size(895, 765);
+            this->richTextBox_code->Size = System::Drawing::Size(851, 765);
             this->richTextBox_code->TabIndex = 74;
             this->richTextBox_code->Text = L"";
             this->richTextBox_code->TextChanged += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_TextChanged);
@@ -1760,8 +1777,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
 
                 try {
                     this->richTextBox_code->SelectAll();
-                    this->richTextBox_code->SelectionBackColor = Color::White;
-                    this->richTextBox_code->SelectionColor = Color::Black;
+                    this->richTextBox_code->SelectionBackColor = this->richTextBox_code->BackColor;
 
                     SearchResult* curRes = results;
                     while (curRes != nullptr) {
@@ -2500,6 +2516,37 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
 #pragma endregion
 
 #pragma region Truc_quan_hoa_DSLK (Thiện)
+    private: System::Void richTextBox_code_ScrollOrResize(System::Object^ sender, System::EventArgs^ e) {
+        if (this->lineNumberGutter != nullptr) this->lineNumberGutter->Invalidate();
+    }
+
+    private: System::Void lineNumberGutter_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
+        if (this->richTextBox_code == nullptr || this->lineNumberGutter == nullptr) return;
+        Graphics^ g = e->Graphics;
+        g->Clear(System::Drawing::Color::FromArgb(37, 37, 38));
+        Pen^ borderPen = gcnew Pen(System::Drawing::Color::FromArgb(62, 62, 66), 1);
+        g->DrawLine(borderPen, this->lineNumberGutter->Width - 1, 0, this->lineNumberGutter->Width - 1, this->lineNumberGutter->Height);
+
+        int firstChar = this->richTextBox_code->GetCharIndexFromPosition(System::Drawing::Point(0, 2));
+        int firstLine = this->richTextBox_code->GetLineFromCharIndex(firstChar);
+        int totalLines = this->richTextBox_code->Lines->Length;
+        if (totalLines < 1) totalLines = 1;
+
+        System::Drawing::Font^ f = this->richTextBox_code->Font;
+        Brush^ numBrush = gcnew SolidBrush(System::Drawing::Color::FromArgb(133, 133, 133));
+        StringFormat^ sf = gcnew StringFormat();
+        sf->Alignment = StringAlignment::Far;
+
+        for (int line = firstLine; line < totalLines; ++line) {
+            int charIdx = this->richTextBox_code->GetFirstCharIndexFromLine(line);
+            if (charIdx < 0) break;
+            System::Drawing::Point pos = this->richTextBox_code->GetPositionFromCharIndex(charIdx);
+            if (pos.Y > this->lineNumberGutter->Height) break;
+            RectangleF rect(0.0f, (float)pos.Y, (float)(this->lineNumberGutter->Width - 6), (float)f->Height);
+            g->DrawString((line + 1).ToString(), f, numBrush, rect, sf);
+        }
+    }
+
     private: System::Void pictureBox1_Paint(System::Object^ sender, System::Windows::Forms::PaintEventArgs^ e) {
         if (coreDoc == nullptr) return;
         Graphics^ g = e->Graphics;
