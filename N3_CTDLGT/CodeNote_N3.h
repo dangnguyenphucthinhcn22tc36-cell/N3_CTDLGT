@@ -157,7 +157,14 @@ namespace N3CTDLGT {
 			this->pictureBox1->Cursor = System::Windows::Forms::Cursors::Hand;
 			this->richTextBox_code->SelectionChanged += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_SelectionChanged);
 			this->richTextBox_code->KeyDown += gcnew System::Windows::Forms::KeyEventHandler(this, &CodeNote_N3::richTextBox_code_KeyDown);
-			this->lb_trangthai->Location = System::Drawing::Point(14, 102);
+
+			// Can chinh lb_trangthai ben trong groupBox5 theo dung ty le DPI
+			this->label10->Top = this->numericUpDown_K_step->Bottom + 8;
+			this->lb_trangthai->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold));
+			this->lb_trangthai->Location = System::Drawing::Point(this->label10->Left + 2, this->label10->Bottom + 4);
+			if (this->groupBox5->Height < this->lb_trangthai->Bottom + 10) {
+				this->groupBox5->Height = this->lb_trangthai->Bottom + 10;
+			}
 
 			// Thanh số dòng bên trái richTextBox_code (tính theo tọa độ đã scale DPI của richTextBox_code)
 			int gutterW = 44;
@@ -175,10 +182,135 @@ namespace N3CTDLGT {
 			this->richTextBox_code->VScroll += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_ScrollOrResize);
 			this->richTextBox_code->TextChanged += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_ScrollOrResize);
 			this->richTextBox_code->Resize += gcnew System::EventHandler(this, &CodeNote_N3::richTextBox_code_ScrollOrResize);
-			this->lb_trangthai->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold));
+			this->Load += gcnew System::EventHandler(this, &CodeNote_N3::CodeNote_N3_LoadOrResize);
+			this->Resize += gcnew System::EventHandler(this, &CodeNote_N3::CodeNote_N3_LoadOrResize);
 			UpdateUndoRedoUI();
 			UpdateSyntaxBracketUI();
 #pragma endregion
+		}
+
+		void AdjustResponsiveLayout() {
+			if (this->WindowState == System::Windows::Forms::FormWindowState::Minimized) return;
+			int cw = this->ClientSize.Width;
+			int ch = this->ClientSize.Height;
+			if (cw <= 0 || ch <= 0) return;
+
+			this->SuspendLayout();
+
+			if (this->groupBox5 != nullptr && this->numericUpDown_K_step != nullptr && this->label10 != nullptr && this->lb_trangthai != nullptr) {
+				this->label10->Top = this->numericUpDown_K_step->Bottom + 8;
+				this->lb_trangthai->Location = System::Drawing::Point(this->label10->Left + 2, this->label10->Bottom + 4);
+				int minGb5H = this->lb_trangthai->Bottom + 10;
+				if (this->groupBox5->Height < minGb5H) {
+					this->groupBox5->Height = minGb5H;
+				}
+			}
+
+			int statusBarH = Math::Max(38, this->label6->Height + 16);
+			int bottomMargin = 6;
+			int statusTop = ch - statusBarH - bottomMargin;
+
+			int headerH = Math::Max(40, this->label38->Height + 16);
+			int desiredVisWhiteH = Math::Min(150, Math::Max(88, (int)(ch * 0.125)));
+			int textBox3Top = statusTop - desiredVisWhiteH - headerH;
+
+			int rightBottom = (this->groupBox5 != nullptr) ? this->groupBox5->Bottom : 0;
+			if (rightBottom > textBox3Top - 8) {
+				int g4HeadGap = Math::Max(40, this->label23->Height + 12);
+				this->textBox4->Height = g4HeadGap + 4;
+				this->groupBox4->Top = this->textBox4->Top + g4HeadGap;
+				int g4BtnGap = this->btn_timkiem->Bottom + 10;
+				if (this->groupBox4->Height > g4BtnGap) {
+					this->groupBox4->Height = g4BtnGap;
+				}
+
+				this->groupBox3->Top = this->groupBox4->Bottom + 6;
+				int g3BtnGap = this->btn_thaythe->Bottom + 10;
+				if (this->groupBox3->Height > g3BtnGap) {
+					this->groupBox3->Height = g3BtnGap;
+				}
+
+				this->textBox6->Top = this->groupBox3->Bottom + 8;
+				int g5HeadGap = Math::Max(38, this->label12->Height + 12);
+				this->textBox6->Height = g5HeadGap + 4;
+				this->label12->Top = this->textBox6->Top + (g5HeadGap - this->label12->Height) / 2;
+				this->label37->Top = this->textBox6->Top + (g5HeadGap - this->label37->Height) / 2;
+				this->groupBox5->Top = this->textBox6->Top + g5HeadGap;
+				this->groupBox5->Height = Math::Max(80, this->lb_trangthai->Bottom + 10);
+
+				rightBottom = this->groupBox5->Bottom;
+				if (rightBottom > textBox3Top - 8) {
+					textBox3Top = rightBottom + 8;
+					if (statusTop - textBox3Top - headerH < 76) {
+						textBox3Top = Math::Max(rightBottom + 4, statusTop - headerH - 76);
+					}
+				}
+			}
+
+			int sideMargin = this->textBox3->Left;
+			int fullBottomW = Math::Max(200, cw - sideMargin * 2);
+			this->textBox3->Top = textBox3Top;
+			this->textBox3->Height = headerH;
+			this->textBox3->Width = fullBottomW;
+			this->label29->Top = textBox3Top + (headerH - this->label29->Height) / 2;
+			this->label38->Top = textBox3Top + (headerH - this->label38->Height) / 2;
+
+			this->pictureBox1->Top = textBox3Top + headerH;
+			this->pictureBox1->Height = Math::Max(76, statusTop - this->pictureBox1->Top);
+			this->pictureBox1->Width = fullBottomW;
+			this->lb_check->Top = this->pictureBox1->Top + Math::Max(4, (this->pictureBox1->Height - this->lb_check->Height) / 2);
+			this->label30->Top = this->lb_check->Top;
+
+			this->pictureBox2->Top = statusTop;
+			this->pictureBox2->Height = statusBarH;
+			this->pictureBox2->Width = fullBottomW;
+			this->pictureBox2->BringToFront();
+
+			int sepTop = statusTop + 2;
+			int sepH = Math::Max(16, statusBarH - 4);
+			this->panel8->Top = sepTop; this->panel8->Height = sepH; this->panel8->BringToFront();
+			this->panel9->Top = sepTop; this->panel9->Height = sepH; this->panel9->BringToFront();
+			this->panel6->Top = sepTop; this->panel6->Height = sepH; this->panel6->BringToFront();
+			this->panel7->Top = sepTop; this->panel7->Height = sepH; this->panel7->BringToFront();
+
+			this->label6->Top = statusTop + (statusBarH - this->label6->Height) / 2;
+			this->label21->Top = statusTop + (statusBarH - this->label21->Height) / 2;
+			this->label22->Top = statusTop + (statusBarH - this->label22->Height) / 2;
+			this->label31->Top = statusTop + (statusBarH - this->label31->Height) / 2;
+
+			int measuredLimitW = System::Windows::Forms::TextRenderer::MeasureText(L"Limit undo: Không giới hạn", this->label32->Font).Width + 12;
+			int limitW = Math::Max(this->label32->Width, measuredLimitW);
+			this->label32->Size = System::Drawing::Size(limitW, Math::Max(this->label32->Height, 23));
+			this->label32->Top = statusTop + (statusBarH - this->label32->Height) / 2;
+			this->label32->Left = this->pictureBox2->Right - limitW - 10;
+			this->panel7->Left = this->label32->Left - 8;
+			this->label31->Left = this->panel7->Left - this->label31->Width - 10;
+			this->panel6->Left = this->label31->Left - 8;
+
+			this->label6->BringToFront();
+			this->label21->BringToFront();
+			this->label22->BringToFront();
+			this->label31->BringToFront();
+			this->label32->BringToFront();
+
+			int midBottom = textBox3Top - 10;
+			if (this->richTextBox_code != nullptr) {
+				this->richTextBox_code->Height = Math::Max(120, midBottom - this->richTextBox_code->Top);
+			}
+			if (this->lineNumberGutter != nullptr && this->richTextBox_code != nullptr) {
+				this->lineNumberGutter->Height = this->richTextBox_code->Height;
+			}
+			if (this->groupBox1 != nullptr) {
+				this->groupBox1->Height = Math::Max(160, midBottom - this->groupBox1->Top);
+			}
+
+			this->ResumeLayout(true);
+			if (this->pictureBox1 != nullptr) this->pictureBox1->Invalidate();
+			if (this->lineNumberGutter != nullptr) this->lineNumberGutter->Invalidate();
+		}
+
+		System::Void CodeNote_N3_LoadOrResize(System::Object^ sender, System::EventArgs^ e) {
+			AdjustResponsiveLayout();
 		}
 #pragma region code_thua_thiet_ke_form
 
@@ -2625,7 +2757,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
 
         int nodeW = 110;
         int nodeH = 36;
-        int startY = 18;
+        int startY = Math::Max(18, Math::Min(36, (this->pictureBox1->Height - nodeH) / 2 - 2));
         int gap = 45;
 
         // Tinh startX de cac Node bat dau hoan toan ben phai cua lb_check, khong bi de len nhau
@@ -2639,7 +2771,7 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
 
         // Ve duong phan cach thang dung giua vung thong bao va Truc quan hoa DSLK
         Pen^ penSep = gcnew Pen(Color::FromArgb(210, 220, 230), 1.5f);
-        g->DrawLine(penSep, startX - 12, 6, startX - 12, startY + nodeH + 16);
+        g->DrawLine(penSep, startX - 12, startY - 12, startX - 12, startY + nodeH + 16);
         delete penSep;
 
         if (totalLines == 0) {
