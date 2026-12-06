@@ -48,7 +48,12 @@ namespace N3CTDLGT {
 			return msclr::interop::marshal_as<std::string>(s);
 		}
 		System::String^ ToSysString(const std::string& s) {
-			return gcnew System::String(s.c_str());
+			if (s.empty()) return "";
+			cli::array<unsigned char>^ bytes = gcnew cli::array<unsigned char>((int)s.size());
+			for (size_t i = 0; i < s.size(); ++i) {
+				bytes[(int)i] = (unsigned char)s[i];
+			}
+			return System::Text::Encoding::UTF8->GetString(bytes);
 		}
 
 	public:
@@ -1301,11 +1306,9 @@ private: System::Windows::Forms::ToolStripButton^ tsb_thoat;
             this->lb_check->Font = (gcnew System::Drawing::Font(L"Times New Roman", 11, System::Drawing::FontStyle::Bold, System::Drawing::GraphicsUnit::Point,
                 static_cast<System::Byte>(0)));
             this->lb_check->ForeColor = System::Drawing::Color::Green;
-            this->lb_check->Image = (cli::safe_cast<System::Drawing::Image^>(resources->GetObject(L"lb_check.Image")));
-            this->lb_check->ImageAlign = System::Drawing::ContentAlignment::MiddleLeft;
             this->lb_check->Location = System::Drawing::Point(30, 952);
             this->lb_check->Name = L"lb_check";
-            this->lb_check->Padding = System::Windows::Forms::Padding(28, 0, 4, 0);
+            this->lb_check->Padding = System::Windows::Forms::Padding(8, 0, 4, 0);
             this->lb_check->Size = System::Drawing::Size(345, 52);
             this->lb_check->TabIndex = 19;
             this->lb_check->Text = L"Kiểm tra cú pháp thành công!";
