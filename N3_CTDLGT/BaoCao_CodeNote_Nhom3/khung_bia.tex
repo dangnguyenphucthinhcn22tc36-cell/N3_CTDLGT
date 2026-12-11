@@ -1,0 +1,31 @@
+% Khung vector xanh dam va cac goc trang tri, dung cho bia A4 va slide 16:9.
+% Nap \usepackage{tikz} truoc khi \input{khung_bia.tex}.
+\definecolor{UTHFrameBlue}{RGB}{0,0,128}
+\definecolor{UTHCoverRed}{RGB}{200,0,0}
+\newcommand{\VeKhungBia}[2][12mm]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \coordinate (UTHnw) at ([xshift=#1,yshift=-#1]current page.north west);
+    \coordinate (UTHne) at ([xshift=-#1,yshift=-#1]current page.north east);
+    \coordinate (UTHsw) at ([xshift=#1,yshift=#1]current page.south west);
+    \coordinate (UTHse) at ([xshift=-#1,yshift=#1]current page.south east);
+    \draw[black,line width=0.45pt] (UTHnw) rectangle (UTHse);
+    \draw[UTHFrameBlue,line width=#2]
+      ([xshift=1.8mm,yshift=-1.8mm]UTHnw)
+      rectangle ([xshift=-1.8mm,yshift=1.8mm]UTHse);
+    \draw[black,line width=0.45pt]
+      ([xshift=3.6mm,yshift=-3.6mm]UTHnw)
+      rectangle ([xshift=-3.6mm,yshift=3.6mm]UTHse);
+    \draw[black,line width=0.45pt]
+      ([xshift=-1.5mm,yshift=1.5mm]UTHnw)
+      rectangle ([xshift=3.3mm,yshift=-3.3mm]UTHnw);
+    \draw[black,line width=0.45pt]
+      ([xshift=-3.3mm,yshift=1.5mm]UTHne)
+      rectangle ([xshift=1.5mm,yshift=-3.3mm]UTHne);
+    \draw[black,line width=0.45pt]
+      ([xshift=-1.5mm,yshift=3.3mm]UTHsw)
+      rectangle ([xshift=3.3mm,yshift=-1.5mm]UTHsw);
+    \draw[black,line width=0.45pt]
+      ([xshift=-3.3mm,yshift=3.3mm]UTHse)
+      rectangle ([xshift=1.5mm,yshift=-1.5mm]UTHse);
+  \end{tikzpicture}%
+}
